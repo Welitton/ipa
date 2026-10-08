@@ -1,0 +1,27 @@
+# Segredos (NUNCA versionar)
+.env
+.env.*
+!.env.example
+serviceAccount*.json
+*.pem
+*.key
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node / Firebase
+node_modules/
+.firebase/
+firebase-debug.log
+ui-debug.log
+firestore-debug.log
+
+# Editor / SO
+.vscode/
+.idea/
+.DS_Store

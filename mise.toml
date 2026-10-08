@@ -1,0 +1,29 @@
+[tools]
+python = "3.12"
+node = "lts"
+
+[env]
+IPA_AMBIENTE = "desenvolvimento"
+IPA_FRONTEND_DIR = "{{config_root}}/frontend/public"
+
+[tasks.instalar]
+description = "Instala o backend e as ferramentas de desenvolvimento (ative o .venv antes)"
+run = "pip install -e 'backend[dev]'"
+
+[tasks.dev]
+description = "Sobe a API + frontend em http://localhost:8000"
+dir = "backend"
+run = "uvicorn app.main:app --reload"
+
+[tasks.test]
+description = "Roda os testes"
+dir = "backend"
+run = "pytest"
+
+[tasks.lint]
+description = "Verifica o estilo e erros comuns"
+run = "ruff check backend"
+
+[tasks.audit]
+description = "Procura vulnerabilidades nas dependências"
+run = "pip-audit"

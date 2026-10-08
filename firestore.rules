@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Catálogo público de soluções: qualquer pessoa lê, ninguém escreve pelo cliente.
+    // Escritas são feitas só pelo backend (Admin SDK ignora estas regras).
+    match /solucoes/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Todo o resto: negado por padrão.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

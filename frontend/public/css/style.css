@@ -1,0 +1,114 @@
+:root {
+    --bg: #0f172a;
+    --card-bg: #1e293b;
+    --accent: #38bdf8;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --success: #22c55e;
+    --warning: #eab308;
+    --danger: #ef4444;
+    --border: #334155;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 20px;
+    line-height: 1.5;
+}
+
+.container { max-width: 1000px; margin: 0 auto; }
+
+.topo a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; }
+.topo a:hover { color: var(--accent); }
+
+header {
+    text-align: center;
+    padding: 20px 0 40px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 30px;
+}
+h1 { color: var(--accent); margin: 0 0 10px; font-size: 1.8rem; }
+p.subtitle { color: var(--text-muted); margin: 0; }
+
+.grid { display: grid; grid-template-columns: 1fr; gap: 20px; margin-bottom: 30px; }
+@media (min-width: 768px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+}
+.card h2 {
+    font-size: 1.2rem;
+    margin-top: 0;
+    color: var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+}
+a.card { color: inherit; text-decoration: none; display: block; }
+a.card:hover, a.card:focus-visible { border-color: var(--accent); }
+.card.desativado { opacity: 0.55; }
+.card p { color: var(--text-muted); margin: 0; }
+.etiqueta {
+    display: inline-block; font-size: 0.75rem; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--border); color: var(--text-muted); margin-bottom: 8px;
+}
+
+table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+th { background-color: rgba(255, 255, 255, 0.05); color: var(--text-muted); }
+.tabela-rolagem { overflow-x: auto; }
+
+ol, ul { padding-left: 20px; margin: 0; }
+li { margin-bottom: 10px; color: var(--text-muted); }
+li strong { color: var(--text); }
+
+form { display: flex; flex-direction: column; gap: 14px; }
+fieldset { border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; margin: 0; }
+legend { font-size: 0.85rem; color: var(--text-muted); padding: 0 6px; }
+.opcao { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 6px; color: var(--text); font-size: 0.9rem; }
+.opcao input { margin-top: 4px; }
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+label { font-size: 0.85rem; color: var(--text-muted); }
+.dica { font-size: 0.78rem; color: var(--text-muted); }
+
+input[type="number"], select {
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+details summary { cursor: pointer; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px; }
+
+button {
+    background-color: var(--accent);
+    color: #000;
+    font-weight: bold;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+button:hover { opacity: 0.9; }
+button:disabled { opacity: 0.5; cursor: wait; }
+
+#resultado { margin-top: 20px; }
+.selo {
+    padding: 12px; border-radius: 6px; font-weight: bold; text-align: center; margin-bottom: 12px;
+}
+.selo.ok { background-color: rgba(34, 197, 94, 0.2); color: var(--success); border: 1px solid var(--success); }
+.selo.atencao { background-color: rgba(234, 179, 8, 0.2); color: var(--warning); border: 1px solid var(--warning); }
+.selo.critico, .selo.erro { background-color: rgba(239, 68, 68, 0.2); color: var(--danger); border: 1px solid var(--danger); }
+.bloco { margin-top: 14px; }
+.bloco h3 { font-size: 1rem; margin: 0 0 6px; color: var(--accent); }
+.nota { background: rgba(56, 189, 248, 0.1); border: 1px solid var(--accent); border-radius: 6px; padding: 10px; color: var(--text); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

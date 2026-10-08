@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnóstico de disco · IPA Solutions</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="container">
+    <nav class="topo"><a href="index.html">← IPA Solutions</a></nav>
+    <header>
+        <h1>Diagnóstico de Armazenamento</h1>
+        <p class="subtitle">Faça o teste no CrystalDiskMark, informe os resultados e entenda o que eles significam</p>
+    </header>
+
+    <main>
+    <div class="grid">
+        <section class="card">
+            <h2>1. Como executar o teste</h2>
+            <ol>
+                <li><strong>Prepare:</strong> feche todos os programas em segundo plano antes de iniciar o benchmark.</li>
+                <li><strong>Configuração padrão:</strong> escolha <code>5 passagens</code> e tamanho de <code>1 GiB</code> para validar o uso comum do sistema.</li>
+                <li><strong>Teste de estresse:</strong> use <code>8 GiB</code> em SSDs de alto desempenho (edição de vídeo, uso pesado) para checar esgotamento do cache SLC ou superaquecimento.</li>
+                <li><strong>Saúde do disco:</strong> abra também o <strong>CrystalDiskInfo</strong> e anote o <em>Estado de Saúde</em> (Bom, Cuidado ou Ruim). Velocidade baixa sozinha não prova que o disco está com defeito.</li>
+            </ol>
+        </section>
+
+        <section class="card">
+            <h2>2. Seus resultados</h2>
+            <form id="form-disco" novalidate>
+                <fieldset>
+                    <legend>Que tipo de disco é?</legend>
+                    <label class="opcao"><input type="radio" name="tipo" value="desconhecido" checked> Não sei (o IPA tenta descobrir pela velocidade)</label>
+                    <label class="opcao"><input type="radio" name="tipo" value="hdd"> HDD (disco mecânico, mais barulhento e lento)</label>
+                    <label class="opcao"><input type="radio" name="tipo" value="sata"> SSD SATA (retângulo de 2,5" ligado por cabo)</label>
+                    <label class="opcao"><input type="radio" name="tipo" value="nvme3"> SSD NVMe M.2, PCIe 3.0</label>
+                    <label class="opcao"><input type="radio" name="tipo" value="nvme4"> SSD NVMe M.2, PCIe 4.0</label>
+                    <span class="dica">Não sabe a geração do NVMe? Escolha "Não sei".</span>
+                </fieldset>
+
+                <div class="form-group">
+                    <label for="seq_leitura">Leitura sequencial: SEQ1M Q8T1 (Read), em MB/s</label>
+                    <input type="number" id="seq_leitura" name="seq_leitura" min="0" step="any" inputmode="decimal" placeholder="Ex.: 3380">
+                </div>
+                <div class="form-group">
+                    <label for="seq_escrita">Escrita sequencial: SEQ1M Q8T1 (Write), em MB/s</label>
+                    <input type="number" id="seq_escrita" name="seq_escrita" min="0" step="any" inputmode="decimal" placeholder="Ex.: 2900">
+                </div>
+                <div class="form-group">
+                    <label for="rnd4k_q32t16">RND4K Q32T16 (Read), em MB/s</label>
+                    <input type="number" id="rnd4k_q32t16" name="rnd4k_q32t16" min="0" step="any" inputmode="decimal" placeholder="Opcional">
+                </div>
+                <div class="form-group">
+                    <label for="rnd4k_q1t1">RND4K Q1T1 (Read), em MB/s</label>
+                    <input type="number" id="rnd4k_q1t1" name="rnd4k_q1t1" min="0" step="any" inputmode="decimal" placeholder="Opcional">
+                </div>
+                <div class="form-group">
+                    <label for="estado_smart">Estado de Saúde no CrystalDiskInfo</label>
+                    <select id="estado_smart" name="estado_smart">
+                        <option value="">Não sei / não verifiquei</option>
+                        <option value="bom">Bom</option>
+                        <option value="cuidado">Cuidado</option>
+                        <option value="ruim">Ruim</option>
+                    </select>
+                </div>
+
+                <details>
+                    <summary>Opções avançadas</summary>
+                    <div class="form-group">
+                        <label for="velocidade_anunciada">Velocidade de leitura anunciada pelo fabricante (MB/s)</label>
+                        <input type="number" id="velocidade_anunciada" name="velocidade_anunciada" min="0" step="any" inputmode="decimal" placeholder="Ex.: 3500">
+                    </div>
+                </details>
+
+                <button type="submit" id="botao-analisar">Analisar resultado</button>
+            </form>
+            <div id="resultado" aria-live="polite" tabindex="-1"></div>
+        </section>
+    </div>
+
+    <section class="card">
+        <h2>3. Tabela de referência de desempenho</h2>
+        <div class="tabela-rolagem">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Métrica (CrystalDiskMark)</th>
+                    <th scope="col">Importância técnica</th>
+                    <th scope="col">Meta NVMe PCIe 3.0</th>
+                    <th scope="col">Meta SSD SATA III</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>SEQ1M Q8T1</strong> (leitura/escrita)</td>
+                    <td>Leitura e gravação sequencial de arquivos grandes (cópia de arquivos, jogos)</td>
+                    <td>&gt; 3.000 MB/s (leitura), 2.200 MB/s (gravação)</td>
+                    <td>500 a 560 MB/s (leitura), 450 a 530 MB/s (gravação)</td>
+                </tr>
+                <tr>
+                    <td><strong>RND4K Q32T16</strong></td>
+                    <td>Operações simultâneas intensas (fila alta)</td>
+                    <td>&gt; 1.200 MB/s</td>
+                    <td>150 a 350 MB/s</td>
+                </tr>
+                <tr>
+                    <td><strong>RND4K Q1T1</strong></td>
+                    <td>Arquivos do sistema operacional (fluidez no dia a dia)</td>
+                    <td>35 a 70 MB/s</td>
+                    <td>25 a 45 MB/s</td>
+                </tr>
+            </tbody>
+        </table>
+        </div>
+    </section>
+    </main>
+</div>
+<script src="js/disco.js" defer></script>
+</body>
+</html>

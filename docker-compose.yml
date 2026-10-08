@@ -1,0 +1,14 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "127.0.0.1:8000:8000"   # só acessível da própria máquina
+    environment:
+      IPA_AMBIENTE: desenvolvimento
+      IPA_FRONTEND_DIR: /frontend
+    volumes:
+      - ./frontend/public:/frontend:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
