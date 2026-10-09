@@ -1,7 +1,7 @@
 "use strict";
 
-const API_URL = "/api/disco/analisar";
 const METRICAS = ["seq_leitura", "seq_escrita", "rnd4k_q32t16", "rnd4k_q1t1"];
+const VELOCIDADE_MAX = 20000; // MB/s: rejeita valores absurdos
 const ROTULO_STATUS = { ok: "Aprovado", atencao: "Atenção", critico: "Crítico" };
 const TEXTO_ACAO = {
     nenhuma: "O disco está com desempenho dentro do esperado.",
@@ -10,10 +10,9 @@ const TEXTO_ACAO = {
 };
 
 const form = document.getElementById("form-disco");
-const botao = document.getElementById("botao-analisar");
 const saida = document.getElementById("resultado");
 
-// Toda saída é montada com textContent (nunca innerHTML), então nada vindo da API vira HTML.
+// Toda saída é montada com textContent (nunca innerHTML), então nada vira HTML.
 function el(tag, classe, texto) {
     const e = document.createElement(tag);
     if (classe) e.className = classe;
@@ -23,7 +22,7 @@ function el(tag, classe, texto) {
 
 function numero(valor) {
     const n = parseFloat(String(valor).replace(",", "."));
-    return Number.isFinite(n) && n > 0 ? n : null;
+    return Number.isFinite(n) && n > 0 && n <= VELOCIDADE_MAX ? n : null;
 }
 
 function mostrarErro(mensagem) {
@@ -71,62 +70,51 @@ function renderizar(r) {
 
     if (r.causas_provaveis.length) partes.push(lista("Causas prováveis", r.causas_provaveis));
     if (r.perguntas_agente.length) {
-        partes.push(lista("O agente do IPA vai perguntar", r.perguntas_agente));
+        partes.push(lista("Em breve, o agente do IPA vai perguntar", r.perguntas_agente));
     }
 
     saida.replaceChildren(...partes);
     saida.focus();
 }
 
-form.addEventListener("submit", async (evento) => {
+form.addEventListener("submit", (evento) => {
     evento.preventDefault();
     const dados = new FormData(form);
 
     const medicoes = {};
-    METRICAS.forEach((chave) => {
-        const n = numero(dados.get(chave));
-        if (n !== null) medicoes[chave] = n;
-    });
-    if (Object.keys(medicoes).length === 0) {
-        mostrarErro("Preencha pelo menos uma velocidade medida (maior que zero).");
+    for (const chave of METRICAS) {
+        const bruto = String(dados.get(chave) ?? "").trim();
+        if (bruto === "") continue;
+        const n = numero(bruto);
+        if (n === null) {
+            mostrarErro(`Valor inválido em "${chave}". Use um número maior que zero e até ${VELOCIDADE_MAX}.`);
+            return;
+        }
+        medicoes[chave] = n;
+    }
+
+    let anunciada = null;
+    const brutoAnunciada = String(dados.get("velocidade_anunciada") ?? "").trim();
+    if (brutoAnunciada !== "") {
+        anunciada = numero(brutoAnunciada);
+        if (anunciada === null) {
+            mostrarErro(`Velocidade anunciada inválida. Use um número maior que zero e até ${VELOCIDADE_MAX}.`);
+            return;
+        }
+    }
+
+    let resultado;
+    try {
+        resultado = IpaRegras.analisar(dados.get("tipo"), medicoes, anunciada, dados.get("estado_smart") || null);
+    } catch (erro) {
+        mostrarErro(erro.message);
         return;
     }
 
-    const corpo = { tipo: dados.get("tipo"), medicoes };
-    const anunciada = numero(dados.get("velocidade_anunciada"));
-    if (anunciada !== null) corpo.velocidade_anunciada = anunciada;
-    if (dados.get("estado_smart")) corpo.estado_smart = dados.get("estado_smart");
-
-    botao.disabled = true;
     try {
-        let resposta;
-        try {
-            resposta = await fetch(API_URL, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(corpo),
-            });
-        } catch {
-            mostrarErro("Sem conexão com o servidor do IPA.");
-            return;
-        }
-
-        if (resposta.status === 429) {
-            mostrarErro("Muitas tentativas seguidas. Aguarde um instante e tente de novo.");
-        } else if (resposta.status === 422) {
-            const erro = await resposta.json();
-            mostrarErro(typeof erro.detail === "string" ? erro.detail : "Confira os valores informados.");
-        } else if (!resposta.ok) {
-            mostrarErro("Não foi possível analisar agora. Tente novamente mais tarde.");
-        } else {
-            try {
-                renderizar(await resposta.json());
-            } catch (erro) {
-                console.error(erro);
-                mostrarErro("O servidor respondeu, mas não foi possível exibir o resultado. Veja o console do navegador.");
-            }
-        }
-    } finally {
-        botao.disabled = false;
+        renderizar(resultado);
+    } catch (erro) {
+        console.error(erro);
+        mostrarErro("Não foi possível exibir o resultado. Veja o console do navegador.");
     }
 });
