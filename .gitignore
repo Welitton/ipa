@@ -25,3 +25,6 @@ firestore-debug.log
 .vscode/
 .idea/
 .DS_Store
+emulator-data/
+.history/
+*:Zone.Identifier
