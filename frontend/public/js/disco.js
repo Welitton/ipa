@@ -54,7 +54,9 @@ function renderizar(r) {
         th.scope = "col";
         cab.append(th);
     });
-    tabela.append(el("thead")).append(cab);
+    const cabecalho = el("thead");
+    cabecalho.append(cab);
+    tabela.append(cabecalho);
     const corpo = el("tbody");
     r.achados.forEach((a) => {
         const tr = el("tr");
@@ -97,11 +99,18 @@ form.addEventListener("submit", async (evento) => {
 
     botao.disabled = true;
     try {
-        const resposta = await fetch(API_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(corpo),
-        });
+        let resposta;
+        try {
+            resposta = await fetch(API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(corpo),
+            });
+        } catch {
+            mostrarErro("Sem conexão com o servidor do IPA.");
+            return;
+        }
+
         if (resposta.status === 429) {
             mostrarErro("Muitas tentativas seguidas. Aguarde um instante e tente de novo.");
         } else if (resposta.status === 422) {
@@ -110,10 +119,13 @@ form.addEventListener("submit", async (evento) => {
         } else if (!resposta.ok) {
             mostrarErro("Não foi possível analisar agora. Tente novamente mais tarde.");
         } else {
-            renderizar(await resposta.json());
+            try {
+                renderizar(await resposta.json());
+            } catch (erro) {
+                console.error(erro);
+                mostrarErro("O servidor respondeu, mas não foi possível exibir o resultado. Veja o console do navegador.");
+            }
         }
-    } catch {
-        mostrarErro("Sem conexão com o servidor do IPA.");
     } finally {
         botao.disabled = false;
     }
