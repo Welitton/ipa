@@ -6,6 +6,10 @@ services:
     environment:
       IPA_AMBIENTE: desenvolvimento
       IPA_FRONTEND_DIR: /frontend
+      IPA_CATALOGO_PATH: /frontend/data/solucoes.json
+      IPA_AGENTE_ATIVO: ${IPA_AGENTE_ATIVO:-false}
+      IPA_LLM_API_KEY: ${IPA_LLM_API_KEY:-}
+      IPA_LLM_MODELO: ${IPA_LLM_MODELO:-claude-haiku-5-5}
     volumes:
       - ./frontend/public:/frontend:ro
     read_only: true

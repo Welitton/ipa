@@ -55,6 +55,28 @@ firebase login
 firebase emulators:start            # Hosting :5000, Firestore :8080 (exige Java instalado)
 ```
 
+## Versão publicada (somente frontend)
+
+A primeira versão online roda **só no Firebase Hosting**, sem backend: a análise de disco é feita no navegador por `frontend/public/js/regras.js`, um espelho de `backend/app/modules/disco/regras.py`.
+
+- Ao mudar as regras, altere os **dois** arquivos. O teste `backend/tests/test_paridade_js.py` compara as saídas e falha no CI se divergirem.
+- O backend Python continua no repositório e será usado quando o agente de IA entrar (a chave da API de IA não pode ir para o navegador).
+- Publicar: `firebase deploy --only hosting`. Teste antes com `firebase emulators:start --only hosting` (http://localhost:5000) e confira o console do navegador por erros de CSP.
+
+## Catálogo de soluções (módulo de tela azul)
+
+O conteúdo do módulo de tela azul fica em `frontend/public/data/solucoes.json`, lido no navegador por `js/bsod.js`. Para adicionar um problema, acrescente um bloco ao JSON e rode `mise run test`: o teste `backend/tests/test_catalogo.py` valida ids, campos, formato do código e a ausência de HTML. O conteúdo é sempre exibido como texto (nunca como HTML) e os links para ferramentas vêm de uma tabela fixa no `bsod.js`, não do catálogo.
+
+## Agente de IA (versão local)
+
+No módulo de tela azul há um chat opcional. O backend identifica o código na mensagem (`0x7B`, `CRITICAL_PROCESS_DIED`...), busca o caso no catálogo verificado e pede ao modelo de IA que responda **com base nele**. Se o código não está no catálogo, o agente avisa isso.
+
+- Desligado por padrão. Para ligar, no `.env`: `IPA_AGENTE_ATIVO=true` e `IPA_LLM_API_KEY=<sua chave>` (crie a chave no painel do provedor e **defina um limite de gasto mensal lá**). Depois `mise run instalar` e `mise run dev`.
+- O cartão do chat só aparece quando `/api/agente/status` responde `ativo: true`. Na versão estática (Firebase Hosting sem backend) ele não aparece.
+- Controles de custo: respostas limitadas (`IPA_AGENTE_MAX_TOKENS`), limite por IP (`IPA_AGENTE_RATE_MAX`), teto diário (`IPA_AGENTE_LIMITE_DIARIO`) e o interruptor `IPA_AGENTE_ATIVO`.
+- Os testes usam um cliente simulado: `mise run test` não chama a API nem gasta nada.
+- Código: `backend/app/agent/` (catálogo, prompt, cliente) e `backend/app/api/agente.py`.
+
 ## Como o diagnóstico decide
 
 - Cada métrica medida é comparada com a meta do tipo de disco (≥ 85% ok, ≥ 70% atenção, abaixo disso crítico).

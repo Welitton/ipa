@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tela azul (BSOD) · IPA Solutions</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="container">
+    <nav class="topo"><a href="index.html">← IPA Solutions</a></nav>
+    <header>
+        <h1>Tela Azul (BSOD)</h1>
+        <p class="subtitle">Encontre o código de erro e veja as causas mais prováveis e o que fazer, passo a passo</p>
+    </header>
+
+    <main>
+        <div class="grid">
+            <section class="card">
+                <h2>1. Como encontrar o código</h2>
+                <ol>
+                    <li><strong>Na tela azul:</strong> procure o texto em letras maiúsculas com sublinhados (por exemplo, <code>CRITICAL_PROCESS_DIED</code>) e, se houver, o código hexadecimal (por exemplo, <code>0x000000EF</code>). Se puder, tire uma foto.</li>
+                    <li><strong>A tela sumiu rápido?</strong> Abra o Visualizador de Eventos, vá em Logs do Windows, Sistema, e procure um evento da fonte <em>BugCheck</em> (ID 1001): ele traz o código de parada. Se preferir, abra o PowerShell e rode o comando abaixo para listar os últimos eventos:<pre><code>Get-WinEvent -FilterHashtable @{LogName='System'; Id=1001} -MaxEvents 3 | Format-List TimeCreated, Message</code></pre></li>
+                    <li><strong>Não achou?</strong> Escolha "Tela azul ao iniciar (código desconhecido)" na lista ao lado.</li>
+                </ol>
+                <p class="aviso">Antes de reinstalar o Windows ou mexer em partições, faça backup dos seus arquivos. Comandos como <code>sfc</code>, <code>DISM</code> e <code>chkdsk</code> devem ser executados como administrador.</p>
+            </section>
+
+            <section class="card">
+                <h2>2. Escolha o seu caso</h2>
+                <label for="busca">Buscar por nome ou código</label>
+                <input type="search" id="busca" class="busca" placeholder="Ex.: 0x7B, memory, driver" autocomplete="off">
+                <ul id="lista-codigos" class="lista-codigos"></ul>
+                <p id="sem-resultados" class="vazio" hidden></p>
+                <noscript><p class="vazio">Ative o JavaScript para consultar o catálogo.</p></noscript>
+            </section>
+        </div>
+
+        <section class="card" id="detalhe" aria-live="polite" tabindex="-1">
+            <p class="vazio">Escolha um item da lista para ver as causas e os passos de solução.</p>
+        </section>
+
+        <section class="card" id="agente" hidden>
+            <h2>3. Perguntar ao agente do IPA</h2>
+            <p class="vazio">Conte o que você está vendo (o código da tela azul e o que mudou antes do erro). O agente usa o catálogo acima como base e responde em poucas linhas.</p>
+            <div id="agente-conversa" class="conversa" aria-live="polite"></div>
+            <form id="form-agente" novalidate>
+                <label for="agente-msg">Sua mensagem</label>
+                <textarea id="agente-msg" class="busca" rows="3" maxlength="1000" placeholder="Ex.: Apareceu CRITICAL_PROCESS_DIED depois de uma atualização do Windows"></textarea>
+                <button type="submit" id="agente-enviar">Enviar</button>
+            </form>
+            <p class="dica">Não cole senhas, chaves ou dados pessoais. O IPA não guarda a conversa, mas o texto é processado por um serviço de IA de terceiros. O agente pode errar: confira os passos no catálogo e faça backup antes de mexer no sistema.</p>
+        </section>
+    </main>
+</div>
+<script src="js/bsod.js" defer></script>
+<script src="js/agente.js" defer></script>
+</body>
+</html>

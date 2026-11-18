@@ -16,7 +16,13 @@ Nenhum sistema é "totalmente seguro". Este documento lista o que já está impl
 - [x] CI com lint, testes, `pip-audit` e `gitleaks`; Dependabot semanal.
 - [x] Prompt do agente trata texto do usuário como dado e neutraliza tentativas de fechar os delimitadores.
 
-## Pendente antes de publicar
+- [x] Versão publicada sem backend: sem servidor, sem chaves e sem custo por uso expostos; a análise roda no navegador.
+
+- [x] Agente de IA (local): chave só no backend (`SecretStr`), desligado por padrão, limite por IP, teto diário de chamadas, respostas limitadas em tamanho, erros do provedor sem vazar detalhes, e sem ferramentas (o agente só conversa).
+- [x] Agente: texto do usuário e histórico tratados como dado (delimitadores neutralizados e validação rígida do histórico); respostas exibidas como texto puro; conversas não são gravadas.
+- Limitação conhecida: o histórico vem do navegador, então um usuário pode forjar turnos do "agente" na própria sessão. Não há ferramentas nem segredos para abusar, e os limites de tamanho, taxa e custo continuam valendo.
+
+## Pendente antes de publicar o agente de IA
 
 - [ ] Firebase App Check e autenticação (pode ser anônima) para limitar abuso.
 - [ ] Limite de requisições compartilhado entre instâncias (hoje é por instância) e alerta de orçamento na nuvem, porque o agente de IA gera custo por uso.

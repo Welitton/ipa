@@ -112,3 +112,67 @@ button:disabled { opacity: 0.5; cursor: wait; }
 .bloco h3 { font-size: 1rem; margin: 0 0 6px; color: var(--accent); }
 .nota { background: rgba(56, 189, 248, 0.1); border: 1px solid var(--accent); border-radius: 6px; padding: 10px; color: var(--text); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---- módulo de tela azul ---- */
+.busca {
+    width: 100%;
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+.lista-codigos {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 340px;
+    overflow-y: auto;
+}
+.lista-codigos li { margin: 0; }
+.item-codigo {
+    width: 100%;
+    text-align: left;
+    background-color: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    font-weight: normal;
+    padding: 10px 12px;
+}
+.item-codigo small { display: block; color: var(--text-muted); }
+.item-codigo[aria-current="true"] { border-color: var(--accent); }
+.aviso {
+    background: rgba(234, 179, 8, 0.12);
+    border: 1px solid var(--warning);
+    border-radius: 6px;
+    padding: 10px;
+    color: var(--text);
+    margin: 14px 0 0;
+}
+.vazio { color: var(--text-muted); margin: 8px 0 0; }
+.link-ferramenta { display: inline-block; color: var(--accent); margin-right: 16px; }
+#detalhe h2 { border-bottom: none; margin-bottom: 4px; }
+
+/* ---- agente de IA e blocos de código ---- */
+pre {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px;
+    overflow-x: auto;
+    margin: 8px 0 0;
+    font-size: 0.85rem;
+    color: var(--text);
+}
+.conversa { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; max-height: 420px; overflow-y: auto; }
+.msg { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; max-width: 90%; }
+.msg p { margin: 0; white-space: pre-wrap; color: var(--text); }
+.msg small { display: block; margin-top: 6px; color: var(--text-muted); }
+.msg.usuario { align-self: flex-end; background: rgba(56, 189, 248, 0.12); border-color: var(--accent); }
+.msg.agente { align-self: flex-start; background: var(--bg); }
+.msg.erro { align-self: flex-start; background: rgba(239, 68, 68, 0.15); border-color: var(--danger); }
+textarea.busca { resize: vertical; font-family: inherit; margin-bottom: 10px; }

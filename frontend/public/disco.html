@@ -3,117 +3,192 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
     <title>Diagnóstico de disco · IPA Solutions</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/disco.css">
 </head>
-<body>
-<div class="container">
-    <nav class="topo"><a href="index.html">← IPA Solutions</a></nav>
-    <header>
-        <h1>Diagnóstico de Armazenamento</h1>
-        <p class="subtitle">Faça o teste no CrystalDiskMark, informe os resultados e entenda o que eles significam</p>
+<body class="pg-disco">
+<div class="d-pagina">
+    <nav class="d-topo"><a href="index.html">IPA Solutions</a></nav>
+
+    <header class="d-cabeca">
+        <h1>Diagnóstico de disco</h1>
+        <p class="d-lead">Rode o CrystalDiskMark, digite os números e descubra se o seu disco está entregando o que deveria.</p>
+        <p class="d-privacidade">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            Os números ficam no seu navegador
+        </p>
     </header>
 
-    <main>
-    <div class="grid">
-        <section class="card">
-            <h2>1. Como executar o teste</h2>
-            <ol>
-                <li><strong>Prepare:</strong> feche todos os programas em segundo plano antes de iniciar o benchmark.</li>
-                <li><strong>Configuração padrão:</strong> escolha <code>5 passagens</code> e tamanho de <code>1 GiB</code> para validar o uso comum do sistema.</li>
-                <li><strong>Teste de estresse:</strong> use <code>8 GiB</code> em SSDs de alto desempenho (edição de vídeo, uso pesado) para checar esgotamento do cache SLC ou superaquecimento.</li>
-                <li><strong>Saúde do disco:</strong> abra também o <strong>CrystalDiskInfo</strong> e anote o <em>Estado de Saúde</em> (Bom, Cuidado ou Ruim). Velocidade baixa sozinha não prova que o disco está com defeito.</li>
-            </ol>
-        </section>
+    <ol class="d-passos">
+        <li>
+            <h2>Prepare o PC</h2>
+            <p>Feche os programas em segundo plano antes de começar.</p>
+        </li>
+        <li>
+            <h2>Rode o teste</h2>
+            <p>Use <code>5 passagens</code> e <code>1 GiB</code>. Em SSD de alto desempenho, repita com <code>8 GiB</code> para checar o cache SLC e o superaquecimento.</p>
+        </li>
+        <li>
+            <h2>Anote os resultados</h2>
+            <p>Copie os quatro números do CrystalDiskMark e o Estado de Saúde do CrystalDiskInfo (Bom, Cuidado ou Ruim).</p>
+        </li>
+    </ol>
 
-        <section class="card">
-            <h2>2. Seus resultados</h2>
+    <main>
+    <div class="d-bancada">
+        <section class="d-painel" aria-labelledby="t-form">
+            <h2 id="t-form">Informe os resultados</h2>
             <form id="form-disco" novalidate>
-                <fieldset>
-                    <legend>Que tipo de disco é?</legend>
-                    <label class="opcao"><input type="radio" name="tipo" value="desconhecido" checked> Não sei (o IPA tenta descobrir pela velocidade)</label>
-                    <label class="opcao"><input type="radio" name="tipo" value="hdd"> HDD (disco mecânico, mais barulhento e lento)</label>
-                    <label class="opcao"><input type="radio" name="tipo" value="sata"> SSD SATA (retângulo de 2,5" ligado por cabo)</label>
-                    <label class="opcao"><input type="radio" name="tipo" value="nvme3"> SSD NVMe M.2, PCIe 3.0</label>
-                    <label class="opcao"><input type="radio" name="tipo" value="nvme4"> SSD NVMe M.2, PCIe 4.0</label>
-                    <span class="dica">Não sabe a geração do NVMe? Escolha "Não sei".</span>
+                <fieldset class="d-grupo">
+                    <legend>Tipo do disco</legend>
+                    <div class="d-tipos">
+                        <div class="d-tipo">
+                            <input type="radio" name="tipo" id="tipo-desconhecido" value="desconhecido" checked>
+                            <label for="tipo-desconhecido">
+                                <svg viewBox="0 0 48 32" aria-hidden="true"><circle cx="24" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M20.5 13.2a3.6 3.6 0 1 1 5.2 3.2c-1.1.6-1.7 1.2-1.7 2.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="24" cy="22" r="1" fill="currentColor"/></svg>
+                                <span class="d-tipo-nome">Não sei</span>
+                                <span class="d-tipo-det">o IPA estima</span>
+                            </label>
+                        </div>
+                        <div class="d-tipo">
+                            <input type="radio" name="tipo" id="tipo-hdd" value="hdd">
+                            <label for="tipo-hdd">
+                                <svg viewBox="0 0 48 32" aria-hidden="true"><rect x="5" y="3" width="38" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="21" cy="16" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="21" cy="16" r="1.6" fill="currentColor"/><path d="M36 8l-9 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                                <span class="d-tipo-nome">HDD</span>
+                                <span class="d-tipo-det">disco mecânico</span>
+                            </label>
+                        </div>
+                        <div class="d-tipo">
+                            <input type="radio" name="tipo" id="tipo-sata" value="sata">
+                            <label for="tipo-sata">
+                                <svg viewBox="0 0 48 32" aria-hidden="true"><rect x="5" y="4" width="34" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M39 11h4v10h-4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 12h14M11 17h20M11 22h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                                <span class="d-tipo-nome">SSD SATA</span>
+                                <span class="d-tipo-det">2,5" com cabo</span>
+                            </label>
+                        </div>
+                        <div class="d-tipo">
+                            <input type="radio" name="tipo" id="tipo-nvme3" value="nvme3">
+                            <label for="tipo-nvme3">
+                                <svg viewBox="0 0 48 32" aria-hidden="true"><path d="M4 10h38a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 10v12" stroke="currentColor" stroke-width="1.6"/><path d="M8 13v6M11 13v6M14 13v6M17 13v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><rect x="26" y="13" width="9" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                                <span class="d-tipo-nome">NVMe PCIe 3.0</span>
+                                <span class="d-tipo-det">M.2</span>
+                            </label>
+                        </div>
+                        <div class="d-tipo">
+                            <input type="radio" name="tipo" id="tipo-nvme4" value="nvme4">
+                            <label for="tipo-nvme4">
+                                <svg viewBox="0 0 48 32" aria-hidden="true"><path d="M4 10h38a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 10v12" stroke="currentColor" stroke-width="1.6"/><path d="M8 13v6M11 13v6M14 13v6M17 13v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><rect x="24" y="13" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="33" y="13" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                                <span class="d-tipo-nome">NVMe PCIe 4.0</span>
+                                <span class="d-tipo-det">M.2</span>
+                            </label>
+                        </div>
+                    </div>
+                    <p class="d-dica">Não sabe a geração do NVMe? Deixe em "Não sei".</p>
                 </fieldset>
 
-                <div class="form-group">
-                    <label for="seq_leitura">Leitura sequencial: SEQ1M Q8T1 (Read), em MB/s</label>
-                    <input type="number" id="seq_leitura" name="seq_leitura" min="0" step="any" inputmode="decimal" placeholder="Ex.: 3380">
-                </div>
-                <div class="form-group">
-                    <label for="seq_escrita">Escrita sequencial: SEQ1M Q8T1 (Write), em MB/s</label>
-                    <input type="number" id="seq_escrita" name="seq_escrita" min="0" step="any" inputmode="decimal" placeholder="Ex.: 2900">
-                </div>
-                <div class="form-group">
-                    <label for="rnd4k_q32t16">RND4K Q32T16 (Read), em MB/s</label>
-                    <input type="number" id="rnd4k_q32t16" name="rnd4k_q32t16" min="0" step="any" inputmode="decimal" placeholder="Opcional">
-                </div>
-                <div class="form-group">
-                    <label for="rnd4k_q1t1">RND4K Q1T1 (Read), em MB/s</label>
-                    <input type="number" id="rnd4k_q1t1" name="rnd4k_q1t1" min="0" step="any" inputmode="decimal" placeholder="Opcional">
-                </div>
-                <div class="form-group">
-                    <label for="estado_smart">Estado de Saúde no CrystalDiskInfo</label>
-                    <select id="estado_smart" name="estado_smart">
-                        <option value="">Não sei / não verifiquei</option>
-                        <option value="bom">Bom</option>
-                        <option value="cuidado">Cuidado</option>
-                        <option value="ruim">Ruim</option>
-                    </select>
+                <div class="d-metricas">
+                    <div class="d-campo">
+                        <label for="seq_leitura"><span class="d-rotulo">Leitura sequencial</span><span class="d-cdm">SEQ1M Q8T1 Read</span></label>
+                        <div class="d-entrada"><input type="number" id="seq_leitura" name="seq_leitura" min="0" step="any" inputmode="decimal" placeholder="3380"><span class="d-un">MB/s</span></div>
+                    </div>
+                    <div class="d-campo">
+                        <label for="seq_escrita"><span class="d-rotulo">Escrita sequencial</span><span class="d-cdm">SEQ1M Q8T1 Write</span></label>
+                        <div class="d-entrada"><input type="number" id="seq_escrita" name="seq_escrita" min="0" step="any" inputmode="decimal" placeholder="2900"><span class="d-un">MB/s</span></div>
+                    </div>
+                    <div class="d-campo">
+                        <label for="rnd4k_q32t16"><span class="d-rotulo">Aleatória, fila alta <em>opcional</em></span><span class="d-cdm">RND4K Q32T16 Read</span></label>
+                        <div class="d-entrada"><input type="number" id="rnd4k_q32t16" name="rnd4k_q32t16" min="0" step="any" inputmode="decimal"><span class="d-un">MB/s</span></div>
+                    </div>
+                    <div class="d-campo">
+                        <label for="rnd4k_q1t1"><span class="d-rotulo">Aleatória, fila 1 <em>opcional</em></span><span class="d-cdm">RND4K Q1T1 Read</span></label>
+                        <div class="d-entrada"><input type="number" id="rnd4k_q1t1" name="rnd4k_q1t1" min="0" step="any" inputmode="decimal"><span class="d-un">MB/s</span></div>
+                    </div>
                 </div>
 
-                <details>
-                    <summary>Opções avançadas</summary>
-                    <div class="form-group">
-                        <label for="velocidade_anunciada">Velocidade de leitura anunciada pelo fabricante (MB/s)</label>
-                        <input type="number" id="velocidade_anunciada" name="velocidade_anunciada" min="0" step="any" inputmode="decimal" placeholder="Ex.: 3500">
+                <fieldset class="d-grupo">
+                    <legend>Estado de saúde no CrystalDiskInfo</legend>
+                    <div class="d-pilulas">
+                        <div class="d-pilula"><input type="radio" name="estado_smart" id="smart-nd" value="" checked><label for="smart-nd">Não sei</label></div>
+                        <div class="d-pilula smart-bom"><input type="radio" name="estado_smart" id="smart-bom" value="bom"><label for="smart-bom">Bom</label></div>
+                        <div class="d-pilula smart-cuidado"><input type="radio" name="estado_smart" id="smart-cuidado" value="cuidado"><label for="smart-cuidado">Cuidado</label></div>
+                        <div class="d-pilula smart-ruim"><input type="radio" name="estado_smart" id="smart-ruim" value="ruim"><label for="smart-ruim">Ruim</label></div>
+                    </div>
+                    <p class="d-dica">Velocidade baixa sozinha não prova defeito. É o estado de saúde que indica se o disco precisa ser trocado.</p>
+                </fieldset>
+
+                <details class="d-avancado">
+                    <summary>Tenho a velocidade anunciada pelo fabricante</summary>
+                    <div class="d-campo">
+                        <label for="velocidade_anunciada"><span class="d-rotulo">Leitura anunciada</span><span class="d-cdm">usada no lugar da meta padrão</span></label>
+                        <div class="d-entrada"><input type="number" id="velocidade_anunciada" name="velocidade_anunciada" min="0" step="any" inputmode="decimal" placeholder="3500"><span class="d-un">MB/s</span></div>
                     </div>
                 </details>
 
-                <button type="submit" id="botao-analisar">Analisar resultado</button>
+                <div class="d-acoes">
+                    <button type="submit" id="botao-analisar" class="d-botao">Analisar resultado</button>
+                    <button type="reset" class="d-botao-sec">Limpar</button>
+                </div>
             </form>
-            <div id="resultado" aria-live="polite" tabindex="-1"></div>
+        </section>
+
+        <section class="d-instrumento" aria-labelledby="t-res">
+            <h2 id="t-res">Resultado</h2>
+            <div id="resultado" aria-live="polite" tabindex="-1">
+                <div class="d-vazio">
+                    <svg class="d-traco-vazio" viewBox="0 0 320 64" aria-hidden="true" preserveAspectRatio="none"><polyline points="0,34 70,34 88,26 104,42 118,34 200,34 214,30 226,38 238,34 320,34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                    <p class="d-vazio-titulo">Aguardando os números</p>
+                    <p>Informe pelo menos a leitura sequencial e clique em Analisar resultado.</p>
+                </div>
+            </div>
         </section>
     </div>
 
-    <section class="card">
-        <h2>3. Tabela de referência de desempenho</h2>
-        <div class="tabela-rolagem">
-        <table>
-            <thead>
-                <tr>
-                    <th scope="col">Métrica (CrystalDiskMark)</th>
-                    <th scope="col">Importância técnica</th>
-                    <th scope="col">Meta NVMe PCIe 3.0</th>
-                    <th scope="col">Meta SSD SATA III</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>SEQ1M Q8T1</strong> (leitura/escrita)</td>
-                    <td>Leitura e gravação sequencial de arquivos grandes (cópia de arquivos, jogos)</td>
-                    <td>&gt; 3.000 MB/s (leitura), 2.200 MB/s (gravação)</td>
-                    <td>500 a 560 MB/s (leitura), 450 a 530 MB/s (gravação)</td>
-                </tr>
-                <tr>
-                    <td><strong>RND4K Q32T16</strong></td>
-                    <td>Operações simultâneas intensas (fila alta)</td>
-                    <td>&gt; 1.200 MB/s</td>
-                    <td>150 a 350 MB/s</td>
-                </tr>
-                <tr>
-                    <td><strong>RND4K Q1T1</strong></td>
-                    <td>Arquivos do sistema operacional (fluidez no dia a dia)</td>
-                    <td>35 a 70 MB/s</td>
-                    <td>25 a 45 MB/s</td>
-                </tr>
-            </tbody>
-        </table>
-        </div>
-    </section>
+    <div class="d-secundarias">
+        <section class="d-painel" aria-labelledby="t-tetos">
+            <h2 id="t-tetos">Cada tipo de disco tem um teto</h2>
+            <p class="d-texto">Leitura sequencial aproximada de cada tecnologia. O SATA III é limitado pela própria interface: um SSD SATA em 540 MB/s está ótimo, não com defeito.</p>
+            <ul class="d-tetos">
+                <li><span class="d-teto-nome">HDD</span><span class="d-teto-faixa"><span class="d-teto-barra teto-hdd"></span></span><span class="d-teto-valor">150</span></li>
+                <li><span class="d-teto-nome">SSD SATA</span><span class="d-teto-faixa"><span class="d-teto-barra teto-sata"></span></span><span class="d-teto-valor">560</span></li>
+                <li><span class="d-teto-nome">NVMe PCIe 3.0</span><span class="d-teto-faixa"><span class="d-teto-barra teto-nvme3"></span></span><span class="d-teto-valor">3.500</span></li>
+                <li><span class="d-teto-nome">NVMe PCIe 4.0</span><span class="d-teto-faixa"><span class="d-teto-barra teto-nvme4"></span></span><span class="d-teto-valor">7.000</span></li>
+            </ul>
+            <p class="d-dica">Valores em MB/s. Servem de referência; cada modelo tem o seu número.</p>
+        </section>
+
+        <section class="d-painel" aria-labelledby="t-ref">
+            <h2 id="t-ref">Metas de referência</h2>
+            <div class="d-tabela">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Métrica</th>
+                            <th scope="col">NVMe PCIe 3.0</th>
+                            <th scope="col">SSD SATA III</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">SEQ1M Q8T1<small>Cópia de arquivos grandes e jogos</small></th>
+                            <td>&gt; 3.000 MB/s leitura<br>2.200 MB/s escrita</td>
+                            <td>500 a 560 MB/s leitura<br>450 a 530 MB/s escrita</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">RND4K Q32T16<small>Operações simultâneas intensas</small></th>
+                            <td>&gt; 1.200 MB/s</td>
+                            <td>150 a 350 MB/s</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">RND4K Q1T1<small>Arquivos do sistema, fluidez no dia a dia</small></th>
+                            <td>35 a 70 MB/s</td>
+                            <td>25 a 45 MB/s</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
     </main>
 </div>
 <script src="js/regras.js" defer></script>

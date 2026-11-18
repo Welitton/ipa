@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from app.api import disco
+from app.api import agente, disco
 from app.config import settings
 from app.security.cabecalhos import aplicar_cabecalhos
 
@@ -34,6 +34,7 @@ def saude() -> dict:
 
 
 app.include_router(disco.router)
+app.include_router(agente.router)
 
 # Somente desenvolvimento: serve o frontend junto com a API (em produção, o Firebase Hosting serve).
 if settings.frontend_dir and Path(settings.frontend_dir).is_dir():

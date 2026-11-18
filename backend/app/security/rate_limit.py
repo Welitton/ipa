@@ -14,12 +14,23 @@ from app.config import settings
 _janelas: dict[str, deque[float]] = defaultdict(deque)
 
 
-def limitar(request: Request) -> None:
-    ip = request.client.host if request.client else "desconhecido"
+def _checar(chave: str, maximo: int) -> None:
     agora = time.monotonic()
-    fila = _janelas[ip]
+    fila = _janelas[chave]
     while fila and agora - fila[0] > settings.rate_limit_janela_s:
         fila.popleft()
-    if len(fila) >= settings.rate_limit_max:
+    if len(fila) >= maximo:
         raise HTTPException(status_code=429, detail="Muitas requisições. Tente novamente em instantes.")
     fila.append(agora)
+
+
+def _ip(request: Request) -> str:
+    return request.client.host if request.client else "desconhecido"
+
+
+def limitar(request: Request) -> None:
+    _checar(f"geral:{_ip(request)}", settings.rate_limit_max)
+
+
+def limitar_agente(request: Request) -> None:
+    _checar(f"agente:{_ip(request)}", settings.agente_rate_max)

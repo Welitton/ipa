@@ -1,0 +1,394 @@
+{
+  "versao": 1,
+  "solucoes": [
+    {
+      "id": "bsod-ao-iniciar",
+      "modulo": "bsod",
+      "titulo": "Tela azul ao iniciar (código desconhecido)",
+      "codigo": null,
+      "problema": "O computador mostra uma tela azul logo ao ligar ou ao carregar o Windows e você não sabe qual é o código de erro.",
+      "sintomas": [
+        "Tela azul logo ao ligar o computador ou ao carregar o Windows",
+        "Aparece um código de erro, como INACCESSIBLE_BOOT_DEVICE ou CRITICAL_PROCESS_DIED",
+        "O computador reinicia sozinho e pode ficar num ciclo de reinicializações"
+      ],
+      "causas": [
+        "Driver com defeito ou incompatível, principalmente depois de uma atualização",
+        "Disco com falhas, ou cabo e conexão ruins",
+        "Memória RAM com defeito",
+        "Arquivos do Windows corrompidos ou atualização que não terminou",
+        "Superaquecimento ou fonte de alimentação instável",
+        "Hardware ou periférico instalado recentemente"
+      ],
+      "passos": [
+        "Anote o código de erro que aparece na tela (ou tire uma foto)",
+        "Desconecte pendrives, HDs externos e periféricos que não sejam essenciais e reinicie",
+        "Lembre o que mudou antes do problema (atualização, driver, peça nova) e desfaça essa mudança",
+        "Abra o Ambiente de Recuperação do Windows (ele costuma abrir sozinho depois de algumas falhas seguidas) e tente a Restauração do Sistema ou desinstale a atualização mais recente",
+        "Se o Windows iniciar, verifique a saúde do disco no CrystalDiskInfo",
+        "Rode a Ferramenta de Diagnóstico de Memória do Windows para testar a RAM",
+        "Faça backup dos dados importantes antes de reinstalar o sistema"
+      ],
+      "relacionados": [
+        "disco"
+      ]
+    },
+    {
+      "id": "critical-process-died",
+      "modulo": "bsod",
+      "titulo": "CRITICAL_PROCESS_DIED",
+      "codigo": "0x000000EF",
+      "problema": "Um processo essencial do Windows parou de funcionar e o sistema não pode continuar.",
+      "sintomas": [
+        "Tela azul com o texto CRITICAL_PROCESS_DIED",
+        "Pode ocorrer logo após uma atualização ou ao abrir um programa específico",
+        "O Windows pode reiniciar em loop"
+      ],
+      "causas": [
+        "Arquivos do sistema corrompidos",
+        "Driver com defeito ou incompatível",
+        "Atualização do Windows que não terminou direito",
+        "Disco com setores defeituosos ou falhas de leitura",
+        "Software de terceiros (antivírus, otimizadores) interferindo no sistema"
+      ],
+      "passos": [
+        "Reinicie e veja se o Windows entra normalmente; se o erro se repetir, entre no Modo de Segurança pelo Ambiente de Recuperação do Windows",
+        "Desinstale a última atualização do Windows ou o último driver ou programa instalado antes do problema",
+        "Abra o Prompt de Comando como administrador e rode sfc /scannow",
+        "Se o SFC não resolver, rode DISM /Online /Cleanup-Image /RestoreHealth e depois o sfc /scannow de novo",
+        "Verifique a saúde do disco no CrystalDiskInfo",
+        "Se nada funcionar, use a Restauração do Sistema; como último recurso, faça backup e reinstale o Windows"
+      ],
+      "relacionados": [
+        "disco"
+      ]
+    },
+    {
+      "id": "inaccessible-boot-device",
+      "modulo": "bsod",
+      "titulo": "INACCESSIBLE_BOOT_DEVICE",
+      "codigo": "0x0000007B",
+      "problema": "O Windows não consegue acessar o disco onde está instalado durante a inicialização.",
+      "sintomas": [
+        "Tela azul com INACCESSIBLE_BOOT_DEVICE ao ligar",
+        "Costuma aparecer após atualização, troca de disco ou mudança na BIOS",
+        "O Windows não chega a carregar"
+      ],
+      "causas": [
+        "Cabo SATA, conector ou slot M.2 com mau contato",
+        "Modo do controlador de disco na BIOS alterado (AHCI, RAID ou Intel RST/VMD)",
+        "Driver do controlador de armazenamento ausente ou incompatível",
+        "Sistema de arquivos corrompido",
+        "Disco com falha"
+      ],
+      "passos": [
+        "Entre na BIOS/UEFI e confirme se o disco aparece na lista de dispositivos",
+        "Se o disco não aparece, desligue, reconecte os cabos ou reencaixe o SSD M.2 e teste de novo",
+        "Se você mexeu na BIOS ou instalou um driver de armazenamento antes do erro, desfaça essa mudança; evite trocar o modo AHCI/RAID sem necessidade, porque isso pode causar este mesmo erro",
+        "Pelo Ambiente de Recuperação do Windows, rode o Reparo de Inicialização",
+        "Se o disco aparece mas o erro continua, verifique a saúde dele em outro computador (CrystalDiskInfo)",
+        "Faça backup dos dados antes de qualquer reinstalação"
+      ],
+      "relacionados": [
+        "disco"
+      ]
+    },
+    {
+      "id": "irql-not-less-or-equal",
+      "modulo": "bsod",
+      "titulo": "IRQL_NOT_LESS_OR_EQUAL",
+      "codigo": "0x0000000A",
+      "problema": "Um driver ou o próprio sistema tentou acessar uma área de memória de forma indevida.",
+      "sintomas": [
+        "Tela azul com IRQL_NOT_LESS_OR_EQUAL",
+        "Pode acontecer em momentos aleatórios ou ao usar um dispositivo específico",
+        "Às vezes aparece o nome de um arquivo .sys na tela"
+      ],
+      "causas": [
+        "Driver defeituoso ou desatualizado (rede, vídeo e áudio são comuns)",
+        "Memória RAM com defeito ou mal encaixada",
+        "Overclock ou perfil XMP instável",
+        "Software de terceiros, como antivírus ou VPN, com driver problemático"
+      ],
+      "passos": [
+        "Anote o arquivo .sys que aparece na tela, se houver, e pesquise a que driver ele pertence",
+        "Atualize ou reverta o driver suspeito pelo Gerenciador de Dispositivos",
+        "Desative temporariamente overclock e perfil XMP/EXPO na BIOS",
+        "Rode o Diagnóstico de Memória do Windows ou o MemTest86",
+        "Desinstale temporariamente antivírus ou VPN de terceiros e observe"
+      ],
+      "relacionados": []
+    },
+    {
+      "id": "page-fault-in-nonpaged-area",
+      "modulo": "bsod",
+      "titulo": "PAGE_FAULT_IN_NONPAGED_AREA",
+      "codigo": "0x00000050",
+      "problema": "O Windows tentou usar uma área de memória que não existe ou que não deveria estar disponível.",
+      "sintomas": [
+        "Tela azul com PAGE_FAULT_IN_NONPAGED_AREA",
+        "Pode ocorrer ao abrir um programa pesado ou ao acordar o computador",
+        "Pode se repetir em horários diferentes"
+      ],
+      "causas": [
+        "Memória RAM com defeito",
+        "Driver ou software com falha (antivírus são comuns)",
+        "Sistema de arquivos ou disco com erros",
+        "Arquivo de paginação corrompido"
+      ],
+      "passos": [
+        "Teste a memória com o Diagnóstico de Memória do Windows ou o MemTest86",
+        "Reencaixe os pentes e teste com um por vez",
+        "Atualize os drivers e desinstale software instalado pouco antes do erro",
+        "Rode sfc /scannow e chkdsk C: /f como administrador (o chkdsk pede para agendar na próxima reinicialização)",
+        "Verifique a saúde do disco no CrystalDiskInfo"
+      ],
+      "relacionados": [
+        "disco"
+      ]
+    },
+    {
+      "id": "system-service-exception",
+      "modulo": "bsod",
+      "titulo": "SYSTEM_SERVICE_EXCEPTION",
+      "codigo": "0x0000003B",
+      "problema": "Um serviço do sistema falhou ao ser executado, quase sempre por causa de um driver ou programa que interage com o sistema.",
+      "sintomas": [
+        "Tela azul com SYSTEM_SERVICE_EXCEPTION",
+        "Pode acontecer ao abrir jogos, vídeos ou programas gráficos",
+        "Às vezes mostra um arquivo .sys ou .dll"
+      ],
+      "causas": [
+        "Driver de vídeo com problema (comum)",
+        "Antivírus ou outro programa de terceiros",
+        "Arquivos do sistema corrompidos",
+        "Atualização recente com falha"
+      ],
+      "passos": [
+        "Anote o arquivo que aparece na tela, se houver",
+        "Reinstale o driver de vídeo baixando a versão mais recente do site do fabricante",
+        "Desinstale temporariamente o antivírus de terceiros",
+        "Rode sfc /scannow e DISM /Online /Cleanup-Image /RestoreHealth",
+        "Desinstale a última atualização do Windows se o erro começou depois dela"
+      ],
+      "relacionados": []
+    },
+    {
+      "id": "kernel-security-check-failure",
+      "modulo": "bsod",
+      "titulo": "KERNEL_SECURITY_CHECK_FAILURE",
+      "codigo": "0x00000139",
+      "problema": "O Windows detectou que dados importantes do sistema foram corrompidos.",
+      "sintomas": [
+        "Tela azul com KERNEL_SECURITY_CHECK_FAILURE",
+        "Costuma ocorrer sob carga ou após instalar drivers",
+        "Pode se repetir em intervalos irregulares"
+      ],
+      "causas": [
+        "Driver incompatível ou corrompido",
+        "Memória RAM com defeito",
+        "Arquivos do sistema corrompidos",
+        "Disco com erros",
+        "Overclock instável"
+      ],
+      "passos": [
+        "Atualize ou reverta os drivers instalados recentemente",
+        "Teste a memória (Diagnóstico de Memória do Windows ou MemTest86)",
+        "Rode sfc /scannow e DISM /Online /Cleanup-Image /RestoreHealth",
+        "Verifique o disco com o CrystalDiskInfo e o chkdsk",
+        "Desative overclock e XMP para testar"
+      ],
+      "relacionados": [
+        "disco"
+      ]
+    },
+    {
+      "id": "memory-management",
+      "modulo": "bsod",
+      "titulo": "MEMORY_MANAGEMENT",
+      "codigo": "0x0000001A",
+      "problema": "Foi detectado um erro grave no gerenciamento de memória do Windows.",
+      "sintomas": [
+        "Tela azul com MEMORY_MANAGEMENT",
+        "Travamentos e reinicializações em uso pesado",
+        "Pode ocorrer logo depois de instalar mais memória"
+      ],
+      "causas": [
+        "Pente de memória defeituoso",
+        "Pentes mal encaixados ou incompatíveis entre si",
+        "XMP ou overclock de memória instável",
+        "Driver com problema",
+        "Disco com erros (menos comum)"
+      ],
+      "passos": [
+        "Desligue, abra o gabinete e reencaixe os pentes de memória",
+        "Teste um pente por vez, em slots diferentes, para achar o defeituoso",
+        "Desative o XMP/EXPO na BIOS e use a velocidade padrão",
+        "Rode o MemTest86 por várias passagens",
+        "Se algum pente falhar nos testes, substitua-o"
+      ],
+      "relacionados": []
+    },
+    {
+      "id": "driver-irql-not-less-or-equal",
+      "modulo": "bsod",
+      "titulo": "DRIVER_IRQL_NOT_LESS_OR_EQUAL",
+      "codigo": "0x000000D1",
+      "problema": "Um driver tentou acessar uma área de memória indevida em um nível de prioridade incorreto.",
+      "sintomas": [
+        "Tela azul com DRIVER_IRQL_NOT_LESS_OR_EQUAL",
+        "Costuma mostrar o nome de um arquivo .sys (por exemplo, de rede ou vídeo)",
+        "Pode começar depois de instalar ou atualizar um driver"
+      ],
+      "causas": [
+        "Driver de rede, vídeo ou áudio com defeito ou desatualizado",
+        "Software que instala drivers próprios (VPN, antivírus, virtualização)",
+        "Memória RAM com defeito"
+      ],
+      "passos": [
+        "Anote o arquivo .sys mostrado na tela e descubra a que dispositivo ele pertence",
+        "Reverta o driver para a versão anterior ou instale a versão mais recente do site do fabricante",
+        "Desinstale VPN, antivírus ou programa de virtualização instalado antes do erro",
+        "Teste a memória com o Diagnóstico de Memória do Windows"
+      ],
+      "relacionados": []
+    },
+    {
+      "id": "whea-uncorrectable-error",
+      "modulo": "bsod",
+      "titulo": "WHEA_UNCORRECTABLE_ERROR",
+      "codigo": "0x00000124",
+      "problema": "O hardware (processador, memória, disco ou placa-mãe) reportou um erro que o Windows não conseguiu corrigir.",
+      "sintomas": [
+        "Tela azul com WHEA_UNCORRECTABLE_ERROR",
+        "Pode ocorrer sob carga alta, como jogos ou renderização",
+        "Às vezes o computador reinicia sem avisar"
+      ],
+      "causas": [
+        "Superaquecimento do processador ou da placa de vídeo",
+        "Overclock ou undervolt instável",
+        "Fonte de alimentação fraca ou instável",
+        "Memória, disco ou processador com defeito",
+        "BIOS desatualizada ou configuração incorreta"
+      ],
+      "passos": [
+        "Desative overclock, undervolt e perfis XMP/EXPO e teste",
+        "Monitore as temperaturas e limpe poeira, coolers e dissipadores",
+        "Teste a memória (MemTest86) e verifique o disco (CrystalDiskInfo)",
+        "Se possível, teste com outra fonte de alimentação",
+        "Considere atualizar a BIOS, seguindo com cuidado as instruções do fabricante"
+      ],
+      "relacionados": [
+        "disco"
+      ]
+    },
+    {
+      "id": "unmountable-boot-volume",
+      "modulo": "bsod",
+      "titulo": "UNMOUNTABLE_BOOT_VOLUME",
+      "codigo": "0x000000ED",
+      "problema": "O Windows não conseguiu montar o volume de inicialização, geralmente por erro no sistema de arquivos.",
+      "sintomas": [
+        "Tela azul com UNMOUNTABLE_BOOT_VOLUME ao ligar",
+        "Pode surgir depois de um desligamento forçado ou queda de energia",
+        "O Windows não chega a carregar"
+      ],
+      "causas": [
+        "Sistema de arquivos corrompido",
+        "Desligamento inesperado durante uma gravação",
+        "Cabo ou conexão do disco com mau contato",
+        "Disco com setores defeituosos ou perto do fim da vida útil"
+      ],
+      "passos": [
+        "Reinicie e deixe o Reparo de Inicialização rodar, se ele aparecer",
+        "No Ambiente de Recuperação, abra o Prompt de Comando e rode chkdsk C: /f (a letra do disco pode ser diferente no ambiente de recuperação)",
+        "Confira os cabos e as conexões do disco",
+        "Verifique a saúde do disco; se o estado for ruim, faça backup imediatamente e troque o disco",
+        "Reinstale o Windows apenas depois de salvar seus dados"
+      ],
+      "relacionados": [
+        "disco"
+      ]
+    },
+    {
+      "id": "system-thread-exception-not-handled",
+      "modulo": "bsod",
+      "titulo": "SYSTEM_THREAD_EXCEPTION_NOT_HANDLED",
+      "codigo": "0x0000007E",
+      "problema": "Uma tarefa do sistema gerou um erro que o Windows não soube tratar, geralmente ligada a um driver.",
+      "sintomas": [
+        "Tela azul com SYSTEM_THREAD_EXCEPTION_NOT_HANDLED",
+        "Muitas vezes mostra um arquivo .sys (como o de uma placa de vídeo)",
+        "Pode impedir o Windows de iniciar"
+      ],
+      "causas": [
+        "Driver de vídeo ou de outro dispositivo incompatível",
+        "Driver corrompido após uma atualização",
+        "Arquivos do sistema corrompidos"
+      ],
+      "passos": [
+        "Anote o arquivo .sys indicado na tela",
+        "Entre no Modo de Segurança e remova ou reverta o driver correspondente",
+        "Instale a versão mais recente do driver diretamente do fabricante",
+        "Rode sfc /scannow e DISM /Online /Cleanup-Image /RestoreHealth",
+        "Use a Restauração do Sistema se o erro começou após uma mudança"
+      ],
+      "relacionados": []
+    },
+    {
+      "id": "dpc-watchdog-violation",
+      "modulo": "bsod",
+      "titulo": "DPC_WATCHDOG_VIOLATION",
+      "codigo": "0x00000133",
+      "problema": "Uma rotina de driver demorou demais para responder e o Windows interrompeu o sistema.",
+      "sintomas": [
+        "Tela azul com DPC_WATCHDOG_VIOLATION",
+        "O sistema pode congelar por alguns segundos antes de travar",
+        "Costuma ocorrer com SSDs ou após atualizações"
+      ],
+      "causas": [
+        "Firmware desatualizado do SSD",
+        "Driver de armazenamento incompatível",
+        "Outro driver (rede, vídeo) travando",
+        "Dispositivo externo com problema"
+      ],
+      "passos": [
+        "Atualize o firmware do SSD com a ferramenta do fabricante",
+        "Atualize os drivers do chipset e do controlador de armazenamento",
+        "Em alguns casos ajuda usar o driver padrão da Microsoft para o controlador SATA AHCI (Gerenciador de Dispositivos)",
+        "Desconecte os dispositivos externos para testar",
+        "Verifique a saúde do SSD no CrystalDiskInfo"
+      ],
+      "relacionados": [
+        "disco"
+      ]
+    },
+    {
+      "id": "video-tdr-failure",
+      "modulo": "bsod",
+      "titulo": "VIDEO_TDR_FAILURE",
+      "codigo": "0x00000116",
+      "problema": "O driver da placa de vídeo parou de responder e não conseguiu se recuperar.",
+      "sintomas": [
+        "Tela azul com VIDEO_TDR_FAILURE",
+        "Costuma aparecer em jogos ou aplicativos gráficos",
+        "A tela pode piscar ou congelar antes do erro"
+      ],
+      "causas": [
+        "Driver de vídeo com defeito ou desatualizado",
+        "Superaquecimento da placa de vídeo",
+        "Overclock da placa de vídeo",
+        "Fonte de alimentação insuficiente",
+        "Placa de vídeo com defeito"
+      ],
+      "passos": [
+        "Reinstale o driver de vídeo, de preferência com uma instalação limpa da versão mais recente",
+        "Monitore a temperatura da placa de vídeo e limpe poeira e coolers",
+        "Desative o overclock da placa de vídeo",
+        "Verifique se a fonte comporta a placa de vídeo ou teste com outra fonte",
+        "Se o erro continuar com driver novo e temperatura normal, suspeite da placa"
+      ],
+      "relacionados": []
+    }
+  ]
+}
