@@ -41,10 +41,12 @@ function numero(valor) {
 
 function revelar() {
     saida.focus({ preventScroll: true });
-    const estreita = typeof window.matchMedia === "function" && window.matchMedia("(max-width: 959px)").matches;
+    const painel = saida.closest(".d-instrumento") || saida;
     const reduzir = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (estreita && typeof saida.scrollIntoView === "function") {
-        saida.scrollIntoView({ behavior: reduzir ? "auto" : "smooth", block: "start" });
+    const topo = painel.getBoundingClientRect().top;
+    const foraDaVista = topo < 0 || topo > window.innerHeight * 0.55;
+    if (foraDaVista && typeof painel.scrollIntoView === "function") {
+        painel.scrollIntoView({ behavior: reduzir ? "auto" : "smooth", block: "start" });
     }
 }
 
@@ -130,20 +132,30 @@ function lista(titulo, itens) {
 }
 
 function renderizar(r) {
-    const partes = [veredito(r), el("p", "d-legenda", "Ação recomendada"), escada(r.acao), el("p", "d-acao-texto", TEXTO_ACAO[r.acao])];
-    r.notas.forEach((n) => partes.push(el("p", "d-nota", n)));
+    const resumo = el("div", "d-res-resumo");
+    resumo.append(
+        veredito(r),
+        el("p", "d-legenda", "Ação recomendada"),
+        escada(r.acao),
+        el("p", "d-acao-texto", TEXTO_ACAO[r.acao])
+    );
+    r.notas.forEach((n) => resumo.append(el("p", "d-nota", n)));
 
-    const reguas = el("div", "d-reguas");
-    reguas.append(escala());
-    r.achados.forEach((a, i) => reguas.append(regua(a, i)));
-    partes.push(reguas);
+    const medidas = el("div", "d-reguas d-res-medidas");
+    medidas.append(escala());
+    r.achados.forEach((a, i) => medidas.append(regua(a, i)));
 
-    if (r.causas_provaveis.length) partes.push(lista("Causas prováveis", r.causas_provaveis));
+    const extra = el("div", "d-res-extra");
+    if (r.causas_provaveis.length) extra.append(lista("Causas prováveis", r.causas_provaveis));
     if (r.perguntas_agente.length) {
-        partes.push(lista("Em breve, o agente do IPA vai perguntar", r.perguntas_agente));
+        extra.append(lista("Em breve, o agente do IPA vai perguntar", r.perguntas_agente));
     }
 
-    saida.replaceChildren(...partes);
+    const grade = el("div", "d-res");
+    grade.append(resumo, medidas);
+    if (extra.children.length) grade.append(extra);
+
+    saida.replaceChildren(grade);
     revelar();
 }
 

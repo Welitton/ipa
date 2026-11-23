@@ -1,0 +1,82 @@
+[
+ {
+  "consulta": "tenho 4 gb e o computador engasga quando abro o chrome",
+  "esperado": "ram-pouca-lentidao"
+ },
+ {
+  "consulta": "mudei a memória do pc, agora ele nem liga",
+  "esperado": "ram-nao-reconhecida"
+ },
+ {
+  "consulta": "instalei 16 giga mas o sistema só usa 8",
+  "esperado": "ram-mostra-menos"
+ },
+ {
+  "consulta": "depois do perfil expo da ram o computador congela",
+  "esperado": "ram-xmp-instavel"
+ },
+ {
+  "consulta": "um programa vai comendo a ram aos poucos",
+  "esperado": "ram-vazamento"
+ },
+ {
+  "consulta": "o pc fica muito aquecido e desliga no meio das partidas",
+  "esperado": "pc-esquenta-e-desliga"
+ },
+ {
+  "consulta": "o cooler faz muito ruído mesmo com o pc parado",
+  "esperado": "ventoinhas-barulhentas"
+ },
+ {
+  "consulta": "minha cpu fica em 70 graus sem nada aberto",
+  "esperado": "cpu-alta-em-repouso"
+ },
+ {
+  "consulta": "o desempenho do ssd nvme cai em cópias longas",
+  "esperado": "throttling-desempenho"
+ },
+ {
+  "consulta": "a pasta térmica está velha, como troco",
+  "esperado": "pasta-termica"
+ },
+ {
+  "consulta": "meu laptop esquenta muito",
+  "esperado": "notebook-esquentando"
+ },
+ {
+  "consulta": "o computador não dá sinal de vida",
+  "esperado": "pc-nao-liga"
+ },
+ {
+  "consulta": "reinicia do nada nos jogos mais pesados",
+  "esperado": "reinicia-sob-carga"
+ },
+ {
+  "consulta": "vou trocar a gpu, a fonte atual dá conta?",
+  "esperado": "fonte-suficiente"
+ },
+ {
+  "consulta": "a bateria do notebook inchou",
+  "esperado": "cheiro-queimado-estufado"
+ },
+ {
+  "consulta": "bsod critical process died depois de atualizar o windows",
+  "esperado": "critical-process-died"
+ },
+ {
+  "consulta": "tela azul irql not less or equal",
+  "esperado": "irql-not-less-or-equal"
+ },
+ {
+  "consulta": "memory management bsod",
+  "esperado": "memory-management"
+ },
+ {
+  "consulta": "kernel security check failure",
+  "esperado": "kernel-security-check-failure"
+ },
+ {
+  "consulta": "system service exception ao abrir jogos",
+  "esperado": "system-service-exception"
+ }
+]

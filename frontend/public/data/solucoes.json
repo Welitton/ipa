@@ -389,6 +389,521 @@
         "Se o erro continuar com driver novo e temperatura normal, suspeite da placa"
       ],
       "relacionados": []
+    },
+    {
+      "id": "ram-pouca-lentidao",
+      "modulo": "ram",
+      "grupo": "Desempenho",
+      "titulo": "Computador lento por falta de memória",
+      "codigo": null,
+      "problema": "O uso de memória fica quase sempre alto e o computador fica lento ou trava ao abrir vários programas.",
+      "sintomas": [
+        "Uso de memória acima de 80% no Gerenciador de Tarefas",
+        "Lentidão ao alternar entre programas ou abas do navegador",
+        "O disco trabalha muito, porque o Windows usa o disco como memória extra"
+      ],
+      "causas": [
+        "Pouca memória para o que você usa: menos de 8 GB costuma ser pouco para o Windows atual com navegador e vários programas",
+        "Programas abertos na inicialização do Windows",
+        "Navegador com muitas abas ou extensões",
+        "Programa que consome cada vez mais memória (vazamento)",
+        "Programa indesejado ou malware"
+      ],
+      "passos": [
+        "Abra o Gerenciador de Tarefas (Ctrl+Shift+Esc), aba Processos, e ordene por Memória para ver quem consome mais",
+        "Feche ou desinstale o que você não usa e desative programas desnecessários na aba Inicializar",
+        "Reduza as abas e as extensões do navegador",
+        "Rode uma verificação com o Windows Defender",
+        "Se o uso continua alto com poucos programas abertos, considere adicionar mais memória (veja o caso sobre qual memória comprar)",
+        "Em computador com HDD, trocar por um SSD também melhora muito a sensação de lentidão"
+      ],
+      "relacionados": [
+        "disco"
+      ]
+    },
+    {
+      "id": "ram-nao-reconhecida",
+      "modulo": "ram",
+      "grupo": "Instalação",
+      "titulo": "Pente de memória não é reconhecido",
+      "codigo": null,
+      "problema": "Depois de instalar ou mexer nos pentes, o computador não liga, apita ou mostra menos memória do que deveria.",
+      "sintomas": [
+        "O computador não dá vídeo ao ligar ou emite bipes",
+        "Luzes de diagnóstico da placa-mãe indicam problema de memória, nos modelos que têm",
+        "O Windows mostra menos memória do que a instalada"
+      ],
+      "causas": [
+        "Pente mal encaixado (as travas laterais precisam fechar)",
+        "Slot errado: com dois pentes, a placa-mãe indica quais slots usar",
+        "Memória incompatível com a placa-mãe ou com o processador (tipo, velocidade, capacidade máxima)",
+        "Contatos sujos ou oxidados",
+        "Pente ou slot com defeito",
+        "BIOS desatualizada para a memória nova"
+      ],
+      "passos": [
+        "Desligue o computador, tire da tomada e descarregue a eletricidade estática tocando no metal do gabinete",
+        "Retire e reencaixe cada pente até as travas laterais fecharem; o encaixe exige firmeza",
+        "Teste com um pente de cada vez, em um slot de cada vez, para achar o pente ou o slot defeituoso",
+        "Confira no manual da placa-mãe os slots recomendados e a lista de memórias compatíveis",
+        "Limpe os contatos dourados com álcool isopropílico e um pano que não solte fiapos, e deixe secar",
+        "Se o problema surgiu com memória nova, atualize a BIOS seguindo as instruções do fabricante"
+      ],
+      "relacionados": [],
+      "aviso": "Desligue e tire o computador da tomada antes de mexer nos pentes, e segure-os pelas bordas."
+    },
+    {
+      "id": "ram-mostra-menos",
+      "modulo": "ram",
+      "grupo": "Capacidade",
+      "titulo": "O Windows mostra menos memória do que instalei",
+      "codigo": null,
+      "problema": "A memória utilizável aparece menor que a instalada.",
+      "sintomas": [
+        "Em Sobre ou no Gerenciador de Tarefas, a memória instalada é maior que a utilizável",
+        "Falta uma parte grande, como a capacidade de um pente"
+      ],
+      "causas": [
+        "Windows de 32 bits, que só usa cerca de 3 a 4 GB",
+        "Memória reservada para o vídeo integrado ou para hardware",
+        "Um pente não está sendo reconhecido",
+        "Opção Memória máxima marcada no msconfig",
+        "Limite de memória da placa-mãe ou do processador"
+      ],
+      "passos": [
+        "Use a ferramenta Onde foi parar minha memória, nesta página, para ver qual caso se parece com o seu",
+        "Em Configurações, Sistema, Sobre, confira se o tipo de sistema é de 64 bits",
+        "No Gerenciador de Tarefas, aba Desempenho, Memória, veja o valor de Reservada para hardware",
+        "Abra o msconfig, aba Inicialização, Opções avançadas, e desmarque Memória máxima se estiver marcada",
+        "Entre na BIOS e confira se todos os pentes aparecem; se não, siga o caso de pente não reconhecido",
+        "Consulte o limite de memória da sua placa-mãe e do seu processador no site do fabricante"
+      ],
+      "relacionados": []
+    },
+    {
+      "id": "ram-xmp-instavel",
+      "modulo": "ram",
+      "grupo": "Estabilidade",
+      "titulo": "Travamentos depois de ativar o XMP ou EXPO",
+      "codigo": null,
+      "problema": "O computador trava, reinicia ou mostra tela azul depois de ativar o perfil de velocidade da memória na BIOS.",
+      "sintomas": [
+        "Tela azul ou reinicializações com jogos e programas pesados",
+        "O computador não liga depois de ativar o perfil",
+        "As falhas desaparecem ao voltar para a velocidade padrão"
+      ],
+      "causas": [
+        "Perfil XMP (Intel) ou EXPO (AMD) além do que a placa-mãe ou o processador sustentam",
+        "Pentes de kits diferentes misturados",
+        "Tensão ou temporizações que o controlador de memória do processador não aguenta",
+        "BIOS desatualizada"
+      ],
+      "passos": [
+        "Entre na BIOS e desative o perfil XMP/EXPO para voltar à velocidade padrão; se o computador não ligar, use o Clear CMOS da placa-mãe",
+        "Se o problema sumir, o perfil estava instável para o seu conjunto",
+        "Atualize a BIOS e tente o perfil de novo",
+        "Tente uma velocidade intermediária em vez do perfil completo",
+        "Use sempre pentes do mesmo kit, de preferência vendidos juntos",
+        "Teste a estabilidade com o MemTest86, por várias passagens"
+      ],
+      "relacionados": [
+        "bsod"
+      ],
+      "aviso": "O Clear CMOS volta as configurações da BIOS ao padrão; anote as que você alterou."
+    },
+    {
+      "id": "ram-erros-memtest",
+      "modulo": "ram",
+      "grupo": "Estabilidade",
+      "titulo": "O teste de memória acusou erros",
+      "codigo": null,
+      "problema": "O MemTest86 ou o Diagnóstico de Memória do Windows encontrou erros.",
+      "sintomas": [
+        "Erros no MemTest86",
+        "O Diagnóstico de Memória do Windows relata problemas",
+        "Telas azuis e travamentos sem causa clara"
+      ],
+      "causas": [
+        "Pente de memória defeituoso",
+        "Slot da placa-mãe com defeito",
+        "Configuração instável (XMP/EXPO, overclock)",
+        "Fonte de alimentação ou placa-mãe com problema (menos comum)"
+      ],
+      "passos": [
+        "Desative XMP/EXPO e overclock e repita o teste",
+        "Teste um pente por vez, em um slot de cada vez",
+        "Se o erro acompanha o pente, ele está defeituoso: troque, usando a garantia se possível",
+        "Se o erro acompanha o slot, evite esse slot e procure a assistência da placa-mãe",
+        "Qualquer erro confirmado já é motivo para trocar o pente: memória com erros corrompe dados"
+      ],
+      "relacionados": [
+        "bsod"
+      ]
+    },
+    {
+      "id": "ram-canal-simples",
+      "modulo": "ram",
+      "grupo": "Desempenho",
+      "titulo": "Memória em canal simples (single channel)",
+      "codigo": null,
+      "problema": "Os pentes funcionam, mas o desempenho, principalmente de vídeo integrado e jogos, é menor que o esperado.",
+      "sintomas": [
+        "Taxa de quadros baixa em jogos com vídeo integrado",
+        "Há um único pente instalado",
+        "Programas como o CPU-Z indicam canal simples (Single)"
+      ],
+      "causas": [
+        "Apenas um pente instalado",
+        "Pentes colocados em slots que não formam par",
+        "Pentes de capacidades muito diferentes"
+      ],
+      "passos": [
+        "Confira no manual da placa-mãe em quais slots instalar dois pentes para formar canal duplo",
+        "Prefira dois pentes iguais (por exemplo, 2 x 8 GB) em vez de um único de maior capacidade, quando o orçamento permitir",
+        "Confirme o resultado em um programa como o CPU-Z, na aba Memory"
+      ],
+      "relacionados": []
+    },
+    {
+      "id": "ram-upgrade-compatibilidade",
+      "modulo": "ram",
+      "grupo": "Upgrade",
+      "titulo": "Qual memória comprar para o meu computador",
+      "codigo": null,
+      "problema": "Você quer adicionar ou trocar memória e precisa saber o que é compatível.",
+      "sintomas": [
+        "Quer aumentar a memória",
+        "Não sabe se é DDR3, DDR4 ou DDR5",
+        "Não sabe se o computador aceita mais pentes"
+      ],
+      "causas": [
+        "Cada geração (DDR3, DDR4, DDR5) usa um encaixe diferente e não é intercambiável",
+        "Notebooks usam pentes menores (SODIMM), diferentes dos de desktop",
+        "A placa-mãe e o processador definem o tipo, a velocidade e a capacidade máxima aceitos",
+        "Alguns notebooks têm a memória soldada, sem possibilidade de troca"
+      ],
+      "passos": [
+        "Descubra o modelo exato da placa-mãe ou do notebook (programa CPU-Z ou etiqueta do equipamento)",
+        "Consulte no site do fabricante o tipo de memória, o número de slots e a capacidade máxima",
+        "Veja os pentes atuais no CPU-Z, aba SPD, para comprar um modelo parecido",
+        "Compre um kit de dois pentes iguais, quando possível, para usar canal duplo",
+        "Respeite o tipo (DDR3, DDR4 ou DDR5) e se é de desktop (DIMM) ou de notebook (SODIMM)",
+        "Em caso de dúvida, compare com a lista de memórias compatíveis do fabricante"
+      ],
+      "relacionados": [],
+      "aviso": "Antes de comprar, confirme no manual ou no site do fabricante: um pente incompatível não funciona."
+    },
+    {
+      "id": "ram-vazamento",
+      "modulo": "ram",
+      "grupo": "Desempenho",
+      "titulo": "O uso de memória só aumenta com o tempo",
+      "codigo": null,
+      "problema": "Um programa vai ocupando cada vez mais memória até o computador ficar lento.",
+      "sintomas": [
+        "O uso de memória cresce mesmo sem abrir novos programas",
+        "O computador melhora depois de reiniciar",
+        "Um mesmo processo aparece no topo da lista de memória"
+      ],
+      "causas": [
+        "Programa com falha de gerenciamento de memória (vazamento)",
+        "Driver com problema",
+        "Navegador com muitas abas ou extensões",
+        "Software desatualizado"
+      ],
+      "passos": [
+        "No Gerenciador de Tarefas, ordene por Memória e anote o processo que mais cresce",
+        "Atualize ou reinstale o programa responsável",
+        "Desative as extensões do navegador e teste",
+        "Atualize os drivers (vídeo, rede) e o Windows",
+        "Como alívio, reiniciar o programa ou o computador libera a memória"
+      ],
+      "relacionados": []
+    },
+    {
+      "id": "pc-esquenta-e-desliga",
+      "modulo": "temperatura",
+      "grupo": "Temperatura",
+      "titulo": "O computador esquenta e desliga sozinho",
+      "codigo": null,
+      "problema": "O computador desliga ou reinicia de repente, geralmente durante jogos ou tarefas pesadas, e esquenta muito.",
+      "sintomas": [
+        "Desliga ou reinicia sob carga",
+        "Ventoinhas muito altas antes de desligar",
+        "Gabinete ou saída de ar muito quente"
+      ],
+      "causas": [
+        "Poeira acumulada em dissipadores e filtros",
+        "Cooler do processador mal encaixado ou pasta térmica seca",
+        "Fluxo de ar ruim no gabinete",
+        "Ventoinha parada ou com defeito",
+        "Fonte de alimentação sobrecarregada (veja os casos de energia)",
+        "Overclock ou tensão alta"
+      ],
+      "passos": [
+        "Monitore as temperaturas com um programa como o HWiNFO ou o HWMonitor durante o uso",
+        "Desligue, tire da tomada e limpe a poeira com ar comprimido ou pincel macio, sem encostar nos componentes",
+        "Confirme que todas as ventoinhas giram e que o ar entra por um lado do gabinete e sai pelo outro",
+        "Reencaixe o cooler do processador e, se a pasta térmica estiver velha, troque-a",
+        "Desative o overclock e teste de novo",
+        "Se as temperaturas estão normais e o computador ainda desliga, investigue a fonte de alimentação"
+      ],
+      "relacionados": []
+    },
+    {
+      "id": "ventoinhas-barulhentas",
+      "modulo": "temperatura",
+      "grupo": "Temperatura",
+      "titulo": "Ventoinhas barulhentas ou girando o tempo todo",
+      "codigo": null,
+      "problema": "As ventoinhas ficam altas mesmo com o computador em repouso.",
+      "sintomas": [
+        "Barulho constante de ventoinha",
+        "As ventoinhas aceleram em tarefas leves",
+        "Zumbido, atrito ou estalos"
+      ],
+      "causas": [
+        "Poeira nas pás e nos dissipadores",
+        "Processos em segundo plano mantendo o processador ocupado",
+        "Curva de ventoinhas agressiva na BIOS",
+        "Rolamento de ventoinha desgastado",
+        "Ambiente quente ou gabinete abafado"
+      ],
+      "passos": [
+        "Veja no Gerenciador de Tarefas se algum processo mantém o uso do processador alto em repouso",
+        "Limpe a poeira, com o computador desligado e fora da tomada",
+        "Ajuste a curva das ventoinhas na BIOS (modos como Silent ou Standard)",
+        "Barulho de atrito ou estalo indica ventoinha com defeito: troque-a",
+        "Melhore a ventilação do ambiente e do gabinete"
+      ],
+      "relacionados": []
+    },
+    {
+      "id": "cpu-alta-em-repouso",
+      "modulo": "temperatura",
+      "grupo": "Temperatura",
+      "titulo": "Processador quente mesmo em repouso",
+      "codigo": null,
+      "problema": "A temperatura do processador fica alta mesmo sem nenhum programa pesado aberto.",
+      "sintomas": [
+        "Temperatura acima de 60 °C em repouso",
+        "Ventoinha do processador em rotação alta",
+        "O desempenho cai com o tempo"
+      ],
+      "causas": [
+        "Pasta térmica seca ou mal aplicada",
+        "Cooler mal fixado ou com a película de proteção ainda no lugar",
+        "Processo em segundo plano usando o processador",
+        "Poeira no dissipador"
+      ],
+      "passos": [
+        "Verifique no Gerenciador de Tarefas se o uso do processador está mesmo baixo",
+        "Reinstale o cooler: confira se a película de proteção foi retirada e se as travas estão firmes",
+        "Troque a pasta térmica, aplicando uma camada fina",
+        "Limpe a poeira do dissipador e das ventoinhas",
+        "Use o plano de energia Equilibrado e atualize a BIOS e o driver de chipset"
+      ],
+      "relacionados": [],
+      "aviso": "Desligue e tire da tomada antes de abrir o gabinete, e manuseie o processador e o cooler com cuidado."
+    },
+    {
+      "id": "throttling-desempenho",
+      "modulo": "temperatura",
+      "grupo": "Temperatura",
+      "titulo": "O desempenho cai com o calor (throttling)",
+      "codigo": null,
+      "problema": "O computador começa rápido e vai ficando mais lento, porque reduz a velocidade para não passar do limite de temperatura.",
+      "sintomas": [
+        "A taxa de quadros cai depois de alguns minutos de jogo",
+        "A frequência do processador ou da placa de vídeo cai sob carga",
+        "As temperaturas chegam perto do limite do componente",
+        "SSD NVMe fica lento em cópias longas"
+      ],
+      "causas": [
+        "Resfriamento insuficiente para o componente",
+        "Pasta ou pads térmicos envelhecidos",
+        "Fluxo de ar ruim",
+        "SSD NVMe sem dissipador em slot com pouco ar",
+        "Notebook com ventilação obstruída"
+      ],
+      "passos": [
+        "Monitore frequência e temperatura durante uma carga longa (por exemplo, com o HWiNFO)",
+        "Limpe a poeira e melhore o fluxo de ar",
+        "Renove a pasta térmica do processador e, se tiver experiência, da placa de vídeo",
+        "Coloque um dissipador no SSD NVMe se ele não tiver",
+        "Em notebook, use sobre superfície rígida e limpa e considere uma base com ventoinha"
+      ],
+      "relacionados": [
+        "disco"
+      ]
+    },
+    {
+      "id": "pasta-termica",
+      "modulo": "temperatura",
+      "grupo": "Temperatura",
+      "titulo": "Quando e como trocar a pasta térmica",
+      "codigo": null,
+      "problema": "Você quer saber se está na hora de trocar a pasta térmica e como fazer isso com segurança.",
+      "sintomas": [
+        "Temperaturas subindo ao longo do tempo sem mudança de uso",
+        "Computador com alguns anos sem manutenção",
+        "Cooler removido recentemente"
+      ],
+      "causas": [
+        "A pasta seca com o tempo e perde a capacidade de conduzir calor",
+        "Aplicação anterior em excesso ou insuficiente"
+      ],
+      "passos": [
+        "Desligue, tire da tomada e remova o cooler seguindo o manual",
+        "Limpe a pasta velha do processador e da base do cooler com álcool isopropílico e um pano que não solte fiapos",
+        "Aplique uma pequena quantidade (do tamanho de um grão de ervilha) no centro do processador",
+        "Recoloque o cooler e aperte as travas de forma uniforme, em cruz",
+        "Monitore as temperaturas para confirmar a melhora"
+      ],
+      "relacionados": [],
+      "aviso": "Não force o cooler: se ele estiver colado, gire levemente para soltar. Em notebooks, siga o manual de serviço do modelo."
+    },
+    {
+      "id": "notebook-esquentando",
+      "modulo": "temperatura",
+      "grupo": "Temperatura",
+      "titulo": "Notebook esquentando demais",
+      "codigo": null,
+      "problema": "O notebook fica muito quente ao toque, com ventoinha alta ou desempenho reduzido.",
+      "sintomas": [
+        "Teclado e base muito quentes",
+        "Ventoinha em rotação alta",
+        "Lentidão e desligamentos sob carga"
+      ],
+      "causas": [
+        "Saídas de ar obstruídas (cama, sofá, colo)",
+        "Poeira acumulada",
+        "Pasta térmica seca",
+        "Bateria envelhecida ou inchada",
+        "Programas pesados em segundo plano"
+      ],
+      "passos": [
+        "Use sobre superfície rígida e deixe as saídas de ar livres",
+        "Veja o consumo de processador no Gerenciador de Tarefas",
+        "Use o plano de energia Equilibrado ou Economia fora de tarefas pesadas",
+        "Limpe a poeira e renove a pasta térmica, preferindo uma assistência técnica se o modelo for difícil de abrir",
+        "Se a bateria estiver inchada, pare de usar o notebook e procure assistência"
+      ],
+      "relacionados": [],
+      "aviso": "Bateria inchada é risco de incêndio: desligue, não carregue e procure assistência técnica."
+    },
+    {
+      "id": "pc-nao-liga",
+      "modulo": "temperatura",
+      "grupo": "Energia",
+      "titulo": "O computador não liga",
+      "codigo": null,
+      "problema": "Ao apertar o botão, nada acontece, ou o computador liga e desliga em seguida.",
+      "sintomas": [
+        "Sem luzes nem ventoinhas",
+        "Liga por um instante e desliga",
+        "Liga, mas não dá vídeo"
+      ],
+      "causas": [
+        "Cabo, tomada ou filtro de linha com defeito",
+        "Chave da fonte desligada ou fonte com defeito",
+        "Cabos internos soltos (placa-mãe, processador, placa de vídeo)",
+        "Botão do gabinete desconectado",
+        "Memória ou placa de vídeo mal encaixadas",
+        "Curto-circuito"
+      ],
+      "passos": [
+        "Teste outra tomada e outro cabo de energia, sem filtro de linha ou estabilizador",
+        "Confirme que a chave atrás da fonte está na posição ligada",
+        "Desligue da tomada e confira os cabos de energia da placa-mãe (24 pinos), do processador (4 ou 8 pinos) e da placa de vídeo",
+        "Reencaixe a memória e a placa de vídeo",
+        "Desconecte os dispositivos não essenciais e tente ligar só com o básico",
+        "Se a fonte for suspeita, teste com outra fonte compatível"
+      ],
+      "relacionados": [
+        "ram"
+      ],
+      "aviso": "Nunca abra a fonte de alimentação: ela guarda carga elétrica mesmo desligada. Em caso de suspeita, troque a fonte."
+    },
+    {
+      "id": "reinicia-sob-carga",
+      "modulo": "temperatura",
+      "grupo": "Energia",
+      "titulo": "O computador reinicia ou desliga em jogos e tarefas pesadas",
+      "codigo": null,
+      "problema": "O computador funciona bem em tarefas leves, mas desliga ou reinicia quando a carga aumenta.",
+      "sintomas": [
+        "Desliga em jogos, sem tela azul",
+        "Reinicia quando a placa de vídeo é exigida",
+        "Temperaturas normais antes do desligamento"
+      ],
+      "causas": [
+        "Fonte de alimentação com potência insuficiente para o conjunto",
+        "Fonte desgastada ou de baixa qualidade",
+        "Cabos de energia da placa de vídeo mal conectados ou em adaptadores inadequados",
+        "Tomada ou instalação elétrica com problema"
+      ],
+      "passos": [
+        "Use a calculadora de fonte desta página para estimar o consumo do seu conjunto",
+        "Compare com a potência da fonte e com a recomendada pelo fabricante da placa de vídeo",
+        "Confira se os cabos de energia da placa de vídeo estão firmemente encaixados",
+        "Evite filtros de linha e adaptadores baratos; teste direto na tomada",
+        "Se a fonte for antiga ou de procedência duvidosa, troque por uma de marca confiável com certificação 80 PLUS"
+      ],
+      "relacionados": []
+    },
+    {
+      "id": "fonte-suficiente",
+      "modulo": "temperatura",
+      "grupo": "Energia",
+      "titulo": "Como saber se a fonte é suficiente",
+      "codigo": null,
+      "problema": "Você vai trocar a placa de vídeo ou o processador e quer saber se a fonte atual aguenta.",
+      "sintomas": [
+        "Vai instalar uma placa de vídeo mais potente",
+        "Fonte genérica ou sem informação clara de potência",
+        "Reinicializações depois de um upgrade"
+      ],
+      "causas": [
+        "Cada componente soma ao consumo total do computador",
+        "Placas de vídeo e processadores têm picos de consumo acima da média",
+        "A potência impressa em fontes de baixa qualidade nem sempre é real"
+      ],
+      "passos": [
+        "Descubra o consumo do processador e da placa de vídeo nas especificações do fabricante",
+        "Use a calculadora de fonte desta página para estimar o consumo e a fonte recomendada",
+        "Confira também a fonte mínima recomendada pelo fabricante da placa de vídeo",
+        "Confirme que a fonte tem os conectores necessários (por exemplo, de 8 pinos para a placa de vídeo)",
+        "Prefira marcas confiáveis e fontes com certificação 80 PLUS"
+      ],
+      "relacionados": []
+    },
+    {
+      "id": "cheiro-queimado-estufado",
+      "modulo": "temperatura",
+      "grupo": "Energia",
+      "titulo": "Cheiro de queimado ou componente estufado",
+      "codigo": null,
+      "problema": "Há cheiro de queimado, faíscas ou capacitores estufados em algum componente.",
+      "sintomas": [
+        "Cheiro de queimado saindo do gabinete",
+        "Capacitores com o topo abaulado ou vazando",
+        "Bateria de notebook inchada"
+      ],
+      "causas": [
+        "Componente em curto ou superaquecido",
+        "Fonte de alimentação com defeito",
+        "Capacitores envelhecidos",
+        "Bateria de lítio danificada"
+      ],
+      "passos": [
+        "Desligue imediatamente e tire o computador da tomada",
+        "Não ligue de novo antes de identificar a causa",
+        "Procure assistência técnica; não tente abrir a fonte de alimentação",
+        "Bateria inchada: pare de usar, não carregue e descarte em local apropriado"
+      ],
+      "relacionados": [],
+      "aviso": "Cheiro de queimado, faíscas ou bateria inchada são riscos de incêndio: desligue e procure assistência."
     }
   ]
 }

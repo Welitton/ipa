@@ -55,6 +55,30 @@ firebase login
 firebase emulators:start            # Hosting :5000, Firestore :8080 (exige Java instalado)
 ```
 
+## Módulos do site
+
+| Página | O que tem | Onde estão as regras e o conteúdo |
+|---|---|---|
+| `disco.html` | analisador de resultados do CrystalDiskMark | `js/regras.js` (espelho de `backend/app/modules/disco/regras.py`) |
+| `bsod.html` | guia de tela azul e chat opcional | `data/solucoes.json` (`modulo: "bsod"`), `js/bsod.js` |
+| `ram.html` | verificador de capacidade ("onde foi parar minha memória?") e guia | `js/ram-regras.js`, `data/solucoes.json` (`modulo: "ram"`) |
+| `temperatura.html` | analisador de temperatura, calculadora de fonte e guia | `js/termica-regras.js`, `data/solucoes.json` (`modulo: "temperatura"`) |
+
+- O guia de RAM e o de temperatura/energia usam o mesmo componente (`js/guia.js`), lendo o catálogo. Para adicionar um caso, acrescente um bloco em `data/solucoes.json` (campos opcionais: `grupo` e `aviso`) e rode `mise run test`: o `test_catalogo.py` valida a estrutura.
+- As regras de RAM e de temperatura/fonte existem só em JavaScript e são testadas em `backend/tests/test_modulos_js.py` com casos de resultado conhecido. **Os limites de temperatura e a margem de potência da fonte são regras gerais** (ver `LIMITES` em `termica-regras.js`); revise com a sua experiência e com as especificações dos fabricantes.
+- `backend/tests/test_site.py` confere a fiação do site: arquivos referenciados existem, ids usados pelos scripts existem no HTML e não há estilo ou script inline (a CSP do Firebase os bloqueia).
+- Estilo: `css/disco.css` (base) e `css/modulos.css` (componentes dos módulos). O dashboard e a página de tela azul ainda usam o `css/style.css` antigo.
+
+## Assistente simulado e documentação
+
+`agente.html` é um assistente de conversa **baseado em regras** (sem IA generativa, sem rede). Entende frases, busca no catálogo, chama as ferramentas de análise quando há números e mostra o raciocínio de cada resposta. Detalhes, avaliação e limitações em [docs/AGENTE-SIMULADO.md](docs/AGENTE-SIMULADO.md).
+
+- [docs/ARQUITETURA.md](docs/ARQUITETURA.md): visão geral, decisões, segurança e testes.
+- [docs/ROTEIRO-APRESENTACAO.md](docs/ROTEIRO-APRESENTACAO.md): roteiro de apresentação com as frases de demonstração e as perguntas prováveis da banca.
+- `mise run avaliar`: mede o agente nos conjuntos de consultas (`backend/tests/data`).
+- `mise run catalogo`: regera `data/solucoes.js` depois de editar o `solucoes.json`. Essa cópia permite abrir o site com dois cliques, sem servidor; um teste falha se ela ficar desatualizada.
+- O agente com IA generativa (`backend/app/agent`) continua no repositório, testado com cliente simulado e desligado por padrão.
+
 ## Versão publicada (somente frontend)
 
 A primeira versão online roda **só no Firebase Hosting**, sem backend: a análise de disco é feita no navegador por `frontend/public/js/regras.js`, um espelho de `backend/app/modules/disco/regras.py`.

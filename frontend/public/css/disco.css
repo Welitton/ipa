@@ -120,6 +120,7 @@
 .d-bancada { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
 
 .d-painel {
+    container-type: inline-size;
     background: var(--painel);
     border: 1px solid var(--linha);
     border-radius: var(--raio-painel);
@@ -269,7 +270,9 @@
     border: 1px solid var(--linha);
     border-radius: var(--raio-instrumento);
     padding: 22px;
-    min-height: 320px;
+    min-height: 200px;
+    container-type: inline-size;
+    scroll-margin-top: 12px;
 }
 #resultado:focus { outline: none; }
 
@@ -396,12 +399,33 @@
     .d-passos li + li { border-top: 0; border-left: 1px solid var(--linha); }
     .d-secundarias { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 }
+/* Para voltar ao modelo lado a lado: <div class="d-bancada d-lado-a-lado"> no disco.html */
 @media (min-width: 960px) {
-    .d-bancada { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; }
-    .d-instrumento { position: sticky; top: 16px; }
+    .d-bancada.d-lado-a-lado { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; }
+    .d-lado-a-lado .d-instrumento { position: sticky; top: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .d-preench { animation: none; }
     .d-tipo label, .d-pilula label, .d-botao { transition: none; }
+}
+
+/* ---------- resultado em grade e painéis largos ---------- */
+.d-res-resumo { min-width: 0; }
+.d-res-extra { min-width: 0; }
+
+@container (min-width: 720px) {
+    /* formulário: tipos em uma linha, quatro métricas lado a lado */
+    .d-tipos { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .d-tipo:first-child { grid-column: auto; }
+    .d-tipo:first-child label { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+    .d-tipo:first-child svg { margin-bottom: 6px; }
+    .d-tipo:first-child .d-tipo-nome, .d-tipo:first-child .d-tipo-det { align-self: auto; }
+    .d-metricas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .d-botao { flex: 0 0 260px; }
+
+    /* resultado: resumo à esquerda, réguas à direita, detalhes embaixo */
+    .d-res { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 40px; }
+    .d-res-medidas { margin-top: 0; }
+    .d-res-extra { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
 }

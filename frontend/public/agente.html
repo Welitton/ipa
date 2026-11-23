@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <title>Assistente IPA (simulado) · IPA Solutions</title>
+    <link rel="stylesheet" href="css/disco.css">
+    <link rel="stylesheet" href="css/modulos.css">
+</head>
+<body class="pg-disco">
+<div class="d-pagina">
+    <nav class="d-topo"><a href="index.html">IPA Solutions</a></nav>
+
+    <header class="d-cabeca">
+        <h1>Assistente IPA</h1>
+        <p class="d-lead">Descreva o problema do seu computador em linguagem natural. O assistente procura no catálogo, usa as ferramentas do IPA quando você informa números e conduz o diagnóstico passo a passo.</p>
+        <p class="d-privacidade">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            Simulação baseada em regras: sem IA generativa, nada sai do seu navegador
+        </p>
+    </header>
+
+    <main>
+    <div class="d-bancada d-lado-a-lado">
+        <section class="d-painel" aria-labelledby="t-conversa">
+            <h3 id="t-conversa">Conversa</h3>
+            <div id="conversa" class="c-conversa" role="log" aria-label="Mensagens da conversa"></div>
+            <div id="sugestoes" class="c-sugestoes" role="group" aria-label="Exemplos para testar"></div>
+            <form id="form-chat" novalidate>
+                <label for="mensagem" class="c-rotulo">Sua mensagem</label>
+                <textarea id="mensagem" class="m-busca c-campo" rows="2" maxlength="500" placeholder="Ex.: meu processador chega a 92 graus nos jogos"></textarea>
+                <div class="d-acoes">
+                    <button type="submit" id="enviar" class="d-botao">Enviar</button>
+                    <button type="button" id="novo" class="d-botao-sec">Nova conversa</button>
+                    <button type="button" id="copiar" class="d-botao-sec">Copiar transcrição</button>
+                </div>
+            </form>
+            <div id="area-transcricao" hidden>
+                <label for="transcricao" class="c-rotulo">Selecione e copie (Ctrl+C)</label>
+                <textarea id="transcricao" class="m-busca c-campo" rows="6" readonly></textarea>
+            </div>
+        </section>
+
+        <section class="d-instrumento" aria-labelledby="t-rastro">
+            <h3 id="t-rastro">Raciocínio do agente</h3>
+            <label class="c-alternar"><input type="checkbox" id="mostrar-rastro" checked> Mostrar o que o agente fez em cada resposta</label>
+            <div id="rastro" aria-live="polite">
+                <div class="d-vazio">
+                    <svg class="d-traco-vazio" viewBox="0 0 320 64" aria-hidden="true" preserveAspectRatio="none"><polyline points="0,34 70,34 88,26 104,42 118,34 200,34 214,30 226,38 238,34 320,34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                    <p class="d-vazio-titulo">Aguardando a primeira mensagem</p>
+                    <p>Aqui aparece, a cada resposta, o que o agente entendeu, quais casos do catálogo ele comparou, qual ferramenta chamou e que regra aplicou.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section class="m-secao" aria-labelledby="t-como">
+        <h2 class="m-titulo" id="t-como">Como funciona</h2>
+        <p class="m-intro">Este assistente é uma simulação: um sistema baseado em regras, sem modelo de linguagem. Ele só entende o que está no catálogo e nas regras do IPA.</p>
+        <ol class="d-passos c-quatro">
+            <li>
+                <h3>Entender</h3>
+                <p>Normaliza o texto (sem acentos e em minúsculas), reduz as palavras a radicais e reconhece códigos de erro (0x7B) e números com unidade (°C, GB, W, MB/s).</p>
+            </li>
+            <li>
+                <h3>Buscar</h3>
+                <p>Pontua cada caso do catálogo pelas palavras em comum, com mais peso no título e nos sintomas. Se dois casos empatam, pergunta qual se parece mais com o seu.</p>
+            </li>
+            <li>
+                <h3>Agir</h3>
+                <p>Se a frase traz números, chama a ferramenta certa (temperatura, memória, fonte ou disco). Senão, abre o caso e entrega os passos, dois por vez.</p>
+            </li>
+            <li>
+                <h3>Conversar</h3>
+                <p>Uma pequena máquina de estados guarda o caso e o passo atual para entender "sim", "não resolveu" ou "próximo", e sugerir assistência técnica quando o guia acaba.</p>
+            </li>
+        </ol>
+        <p class="m-intro c-nota-final">Em produção, a ideia é trocar este motor por um modelo de IA atrás de um servidor, mantendo o catálogo como fonte verificada. Esse código existe no repositório e é testado com um cliente simulado, mas não está publicado.</p>
+    </section>
+    </main>
+</div>
+<script src="data/solucoes.js" defer></script>
+<script src="js/regras.js" defer></script>
+<script src="js/ram-regras.js" defer></script>
+<script src="js/termica-regras.js" defer></script>
+<script src="js/agente-motor.js" defer></script>
+<script src="js/agente-local.js" defer></script>
+</body>
+</html>

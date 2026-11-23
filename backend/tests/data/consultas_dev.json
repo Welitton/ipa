@@ -1,0 +1,98 @@
+[
+ {
+  "consulta": "meu pc está muito lento e travando quando abro vários programas",
+  "esperado": "ram-pouca-lentidao"
+ },
+ {
+  "consulta": "liguei o computador depois de trocar a memória e ele apita e não dá vídeo",
+  "esperado": "ram-nao-reconhecida"
+ },
+ {
+  "consulta": "o windows mostra só metade da memória que eu instalei",
+  "esperado": "ram-mostra-menos"
+ },
+ {
+  "consulta": "depois que ativei o xmp o pc reinicia nos jogos",
+  "esperado": "ram-xmp-instavel"
+ },
+ {
+  "consulta": "o memtest86 deu erros",
+  "esperado": "ram-erros-memtest"
+ },
+ {
+  "consulta": "quero colocar mais memória mas não sei se é ddr4 ou ddr5",
+  "esperado": "ram-upgrade-compatibilidade"
+ },
+ {
+  "consulta": "o uso de memória vai subindo até o pc ficar lento",
+  "esperado": "ram-vazamento"
+ },
+ {
+  "consulta": "meu computador desliga sozinho quando fico jogando, está muito quente",
+  "esperado": "pc-esquenta-e-desliga"
+ },
+ {
+  "consulta": "as ventoinhas ficam barulhentas o tempo todo",
+  "esperado": "ventoinhas-barulhentas"
+ },
+ {
+  "consulta": "o processador está sempre quente mesmo sem fazer nada",
+  "esperado": "cpu-alta-em-repouso"
+ },
+ {
+  "consulta": "o jogo começa bem e depois a taxa de quadros cai por causa do calor",
+  "esperado": "throttling-desempenho"
+ },
+ {
+  "consulta": "quando devo trocar a pasta térmica",
+  "esperado": "pasta-termica"
+ },
+ {
+  "consulta": "meu notebook está fervendo no colo",
+  "esperado": "notebook-esquentando"
+ },
+ {
+  "consulta": "apertei o botão e nada acontece, o pc não liga",
+  "esperado": "pc-nao-liga"
+ },
+ {
+  "consulta": "o pc reinicia quando a placa de vídeo é exigida",
+  "esperado": "reinicia-sob-carga"
+ },
+ {
+  "consulta": "preciso saber se a minha fonte aguenta uma placa de vídeo nova",
+  "esperado": "fonte-suficiente"
+ },
+ {
+  "consulta": "sinto cheiro de queimado no gabinete",
+  "esperado": "cheiro-queimado-estufado"
+ },
+ {
+  "consulta": "tela azul logo ao ligar mas não sei o código",
+  "esperado": "bsod-ao-iniciar"
+ },
+ {
+  "consulta": "apareceu inaccessible boot device",
+  "esperado": "inaccessible-boot-device"
+ },
+ {
+  "consulta": "deu tela azul com 0x7b",
+  "esperado": "inaccessible-boot-device"
+ },
+ {
+  "consulta": "erro whea uncorrectable error nos jogos",
+  "esperado": "whea-uncorrectable-error"
+ },
+ {
+  "consulta": "o windows não monta o volume de inicialização depois de uma queda de energia",
+  "esperado": "unmountable-boot-volume"
+ },
+ {
+  "consulta": "tela azul video tdr failure no jogo",
+  "esperado": "video-tdr-failure"
+ },
+ {
+  "consulta": "dpc watchdog violation com meu ssd",
+  "esperado": "dpc-watchdog-violation"
+ }
+]

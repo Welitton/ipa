@@ -29,6 +29,7 @@ function bolha(papel, texto, detalhe) {
 }
 
 async function agenteDisponivel() {
+    if (location.protocol === "file:") return false; // aberto direto do disco: não há servidor para consultar
     try {
         const resposta = await fetch(URL_STATUS);
         if (!resposta.ok) return false;

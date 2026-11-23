@@ -130,11 +130,16 @@ function selecionarPeloHash() {
     if (itens.some((i) => i.id === id)) selecionar(id, false);
 }
 
+async function obterCatalogo() {
+    if (window.IPA_CATALOGO) return window.IPA_CATALOGO; // cópia local (data/solucoes.js): permite abrir sem servidor
+    const resposta = await fetch(URL_CATALOGO);
+    if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
+    return resposta.json();
+}
+
 async function carregar() {
     try {
-        const resposta = await fetch(URL_CATALOGO);
-        if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
-        const dados = await resposta.json();
+        const dados = await obterCatalogo();
         if (!dados || !Array.isArray(dados.solucoes)) throw new Error("catálogo inválido");
         itens = dados.solucoes
             .filter((s) => s && s.modulo === MODULO && s.id && s.titulo)

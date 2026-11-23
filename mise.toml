@@ -27,3 +27,11 @@ run = "ruff check backend"
 [tasks.audit]
 description = "Procura vulnerabilidades nas dependências"
 run = "pip-audit"
+
+[tasks.catalogo]
+description = "Regera data/solucoes.js depois de editar o solucoes.json"
+run = "python scripts/gerar_catalogo_js.py"
+
+[tasks.avaliar]
+description = "Mede a qualidade do agente simulado nos conjuntos de consultas"
+run = "python scripts/avaliar_agente.py --detalhes"
